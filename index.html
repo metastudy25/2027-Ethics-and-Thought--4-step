@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 수능특강 윤리와 사상 | 이든학원</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap');
+:root{
+  --bg:#0d1b2a;--bg2:#111f30;--bg3:#162438;--bg4:#1a2d40;
+  --gold:#c9a24b;--gold2:#e8c97a;--gold3:#a07830;
+  --cyan:#4fc3f7;--cyan2:#81d4fa;
+  --green:#43d18a;--green2:#1a5c3a;
+  --red:#ef5350;--red2:#b71c1c;
+  --text:#e0e8f0;--text2:#8fa8c0;--text3:#c5d8ea;
+  --border:rgba(201,162,75,0.25);--border2:rgba(79,195,247,0.2);
+  --shadow:0 4px 20px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* ── LOGIN ── */
+#login-screen{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#060e18 0%,#0d1b2a 60%,#0a1f35 100%);display:flex;align-items:center;justify-content:center;}
+.login-box{background:rgba(255,255,255,0.04);border:1px solid rgba(201,162,75,0.35);border-radius:20px;padding:48px 40px;width:360px;text-align:center;backdrop-filter:blur(12px);}
+.login-logo{font-family:'Noto Serif KR',serif;color:var(--gold);font-size:1.1rem;letter-spacing:3px;margin-bottom:8px;}
+.login-title{color:#fff;font-size:1.3rem;font-weight:700;margin-bottom:4px;}
+.login-sub{color:rgba(255,255,255,0.4);font-size:0.8rem;margin-bottom:32px;}
+.login-input{width:100%;padding:13px 18px;background:rgba(255,255,255,0.07);border:1px solid rgba(201,162,75,0.3);border-radius:10px;color:#fff;font-size:1rem;font-family:inherit;text-align:center;letter-spacing:6px;margin-bottom:12px;outline:none;}
+.login-input:focus{border-color:var(--gold);}
+.login-input::placeholder{letter-spacing:1px;color:rgba(255,255,255,0.25);}
+.login-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold),var(--gold3));border:none;border-radius:10px;color:#0d1b2a;font-size:1rem;font-weight:700;font-family:inherit;cursor:pointer;}
+.login-btn:hover{opacity:.9;}
+.login-err{color:#ff6b6b;font-size:.85rem;margin-top:10px;min-height:18px;}
+
+/* ── APP ── */
+#app{display:none;}
+header{background:linear-gradient(90deg,#060e18 0%,#0d1b2a 100%);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border);}
+.h-left{display:flex;align-items:center;gap:12px;}
+.eden-badge{background:var(--gold);color:#0d1b2a;font-size:.62rem;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:1px;}
+.h-title{color:#fff;font-family:'Noto Serif KR',serif;font-size:1rem;font-weight:600;}
+.h-right{color:var(--gold2);font-size:.8rem;background:rgba(201,162,75,.12);border:1px solid rgba(201,162,75,.3);padding:5px 14px;border-radius:20px;}
+
+.main-layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 54px);}
+
+/* ── SIDEBAR ── */
+.sidebar{background:#090f18;padding:12px 0;overflow-y:auto;position:sticky;top:54px;height:calc(100vh - 54px);border-right:1px solid rgba(255,255,255,.06);}
+.sb-title{color:var(--gold);font-size:.62rem;font-weight:700;letter-spacing:2px;padding:8px 18px 6px;text-transform:uppercase;opacity:.8;}
+.unit-item{display:flex;align-items:flex-start;gap:10px;padding:9px 18px;cursor:pointer;border-left:3px solid transparent;transition:all .15s;}
+.unit-item:hover{background:rgba(255,255,255,.04);}
+.unit-item.active{background:rgba(201,162,75,.1);border-left-color:var(--gold);}
+.unit-num{background:rgba(201,162,75,.15);color:var(--gold);font-size:.62rem;font-weight:700;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.unit-item.active .unit-num{background:var(--gold);color:#0d1b2a;}
+.unit-name{color:rgba(255,255,255,.6);font-size:.8rem;line-height:1.4;flex:1;}
+.unit-item.active .unit-name{color:#fff;}
+.upbar{width:100%;height:2px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:4px;}
+.upbar-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .3s;}
+
+/* ── CONTENT ── */
+.content{padding:28px 32px;max-width:880px;}
+.unit-hdr{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border);}
+.unit-chap{color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.unit-tit{font-family:'Noto Serif KR',serif;font-size:1.75rem;font-weight:700;color:#fff;margin-bottom:8px;}
+.unit-desc{color:var(--text2);font-size:.88rem;line-height:1.7;}
+
+/* MODE TABS */
+.mode-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+.mtab{padding:9px 18px;border-radius:8px;border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--text2);font-size:.83rem;font-weight:500;font-family:inherit;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:6px;}
+.mtab:hover{border-color:var(--gold);color:var(--gold2);}
+.mtab.active{background:var(--gold);border-color:var(--gold);color:#0d1b2a;font-weight:700;}
+
+/* ══════════════════════════
+   TREE MODE — Image 2 스타일
+   ══════════════════════════ */
+.tree-section{margin-bottom:6px;}
+
+/* Lv1: 대단원 토글 (골드 ▼ 제목) */
+.tree-l1{display:flex;align-items:center;gap:8px;padding:11px 16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;cursor:pointer;user-select:none;}
+.tree-l1:hover{background:rgba(201,162,75,.08);}
+.tree-l1-arrow{color:var(--gold);font-size:.8rem;transition:transform .2s;flex-shrink:0;}
+.tree-l1.open .tree-l1-arrow{transform:rotate(90deg);}
+.tree-l1-title{color:var(--gold2);font-size:1rem;font-weight:700;flex:1;}
+.tree-l1-badge{background:rgba(201,162,75,.15);color:var(--gold);font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:.5px;}
+
+.tree-l1-body{display:none;margin-top:2px;margin-left:0;}
+.tree-l1-body.open{display:block;}
+
+/* Lv2: 중간 항목 (청록 ▼ 제목) */
+.tree-l2{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 28px;cursor:pointer;user-select:none;border-left:2px solid rgba(255,255,255,.06);}
+.tree-l2:hover .tree-l2-title{color:var(--cyan);}
+.tree-l2-arrow{color:var(--cyan);font-size:.75rem;transition:transform .2s;flex-shrink:0;}
+.tree-l2.open .tree-l2-arrow{transform:rotate(90deg);}
+.tree-l2-title{color:var(--cyan2);font-size:.9rem;font-weight:600;flex:1;}
+.tree-l2-sub{color:var(--text2);font-size:.75rem;margin:2px 0 0 36px;padding-bottom:4px;}
+
+.tree-l2-body{display:none;padding-left:20px;border-left:2px solid rgba(79,195,247,.15);}
+.tree-l2-body.open{display:block;}
+
+/* Lv3: 세부 항목 (다이아 ✦ + 제목) */
+.tree-l3{padding:6px 0 6px 16px;margin:4px 0;}
+.tree-l3-hdr{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;}
+.tree-l3-dot{color:var(--gold);font-size:.65rem;margin-top:4px;flex-shrink:0;}
+.tree-l3-title{color:var(--text3);font-size:.85rem;font-weight:600;}
+
+/* Lv4: 내용 박스 (다크 초록 배경) */
+.tree-box{background:rgba(22,42,60,.8);border:1px solid rgba(79,195,247,.12);border-left:3px solid rgba(79,195,247,.35);border-radius:6px;padding:10px 14px;margin:4px 0 4px 20px;font-size:.85rem;line-height:1.75;color:var(--text3);}
+.tree-box.gold-box{border-left-color:var(--gold);background:rgba(30,22,8,.5);}
+.tree-box.green-box{border-left-color:var(--green);background:rgba(10,30,20,.5);}
+
+/* 핵심어 뱃지 (클릭시 툴팁) */
+.kterm{display:inline-block;background:rgba(201,162,75,.18);color:var(--gold2);font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:4px;cursor:pointer;position:relative;margin:2px;border:1px solid rgba(201,162,75,.3);}
+.kterm:hover{background:rgba(201,162,75,.32);}
+.kterm-tip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#0a1520;color:var(--text);padding:10px 14px;border-radius:8px;font-size:.78rem;font-weight:400;line-height:1.6;white-space:normal;width:260px;box-shadow:0 4px 20px rgba(0,0,0,.6);z-index:20;border:1px solid var(--gold);pointer-events:none;}
+.kterm:hover .kterm-tip{display:block;}
+
+/* 빈칸 단어 */
+.bword{display:inline-block;background:#0a1520;color:#0a1520;border-radius:4px;padding:1px 10px;cursor:pointer;font-weight:700;font-size:.83rem;min-width:50px;text-align:center;border:1.5px solid rgba(201,162,75,.4);margin:1px 3px;transition:all .2s;vertical-align:middle;}
+.bword.on{background:rgba(201,162,75,.2);color:var(--gold2);border-color:var(--gold);}
+
+/* 개념 박스 */
+.cbox{background:rgba(10,20,30,.8);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:6px;padding:12px 14px;margin:8px 0 8px 20px;font-size:.84rem;line-height:1.75;color:var(--text2);}
+.cbox-lbl{font-size:.68rem;font-weight:700;color:var(--gold3);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+
+/* ══════════════════════════
+   QUIZ MODE
+   ══════════════════════════ */
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.qnav-info{font-size:.88rem;color:var(--text2);}
+.qnav-info strong{color:#fff;font-size:1rem;}
+.qpbar-wrap{height:5px;background:rgba(255,255,255,.08);border-radius:3px;margin-bottom:20px;}
+.qpbar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px;transition:width .3s;}
+
+.qcard{background:var(--bg3);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:24px;margin-bottom:14px;}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.qbadge{font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:5px;letter-spacing:.5px;}
+.badge-ox{background:rgba(201,162,75,.15);color:var(--gold);}
+.badge-bk{background:rgba(67,209,138,.12);color:var(--green);}
+.qnum{color:var(--text2);font-size:.78rem;}
+.qtext{font-size:.92rem;line-height:1.85;color:var(--text);margin-bottom:16px;font-weight:500;}
+.ox-btns{display:flex;gap:10px;}
+.ox-btn{flex:1;padding:14px;border-radius:9px;border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);font-size:1.5rem;cursor:pointer;transition:all .2s;font-family:inherit;}
+.ox-btn:hover{transform:scale(1.03);border-color:var(--gold);}
+.ox-btn.ca{background:rgba(67,209,138,.1);border-color:var(--green);}
+.ox-btn.wa{background:rgba(239,83,80,.1);border-color:var(--red);}
+.qfb{margin-top:12px;padding:12px 14px;border-radius:8px;font-size:.85rem;line-height:1.75;display:none;}
+.qfb.show{display:block;}
+.qfb.ok{background:rgba(67,209,138,.07);border:1px solid rgba(67,209,138,.3);color:#a8f0cb;}
+.qfb.no{background:rgba(239,83,80,.07);border:1px solid rgba(239,83,80,.3);color:#ffb3b0;}
+.binp{display:inline-block;border:none;border-bottom:1.5px solid var(--gold);background:transparent;color:var(--gold2);font-size:.9rem;font-family:inherit;padding:2px 6px;outline:none;text-align:center;width:90px;}
+.binp.ok{border-bottom-color:var(--green);color:var(--green);}
+.binp.no{border-bottom-color:var(--red);color:var(--red);}
+.bline{font-size:.9rem;line-height:2.4;color:var(--text);}
+.qbtn{padding:9px 22px;background:var(--gold);color:#0d1b2a;border:none;border-radius:7px;font-size:.85rem;font-weight:700;font-family:inherit;cursor:pointer;margin-top:10px;}
+.qbtn:hover{opacity:.9;}
+
+/* SECRET NOTE */
+.snote{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:18px;margin:12px 0;}
+.snote-hdr{display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.snote-ic{font-size:1.1rem;}
+.snote-tit{font-size:.8rem;font-weight:700;color:var(--gold3);letter-spacing:1px;text-transform:uppercase;}
+.si-q{font-size:.86rem;font-weight:600;color:var(--text3);cursor:pointer;display:flex;align-items:flex-start;gap:7px;margin-bottom:4px;}
+.si-arr{color:var(--gold);font-size:.72rem;margin-top:3px;flex-shrink:0;}
+.si-a{display:none;background:rgba(10,20,30,.8);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:10px 13px;font-size:.83rem;line-height:1.75;color:var(--text2);margin-top:5px;margin-bottom:10px;}
+.si-a.open{display:block;}
+
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.fi{animation:fi .28s ease;}
+@media(max-width:768px){.main-layout{grid-template-columns:1fr;}.sidebar{position:static;height:auto;max-height:180px;}.content{padding:16px;}.unit-tit{font-size:1.3rem;}}
+</style>
+</head>
+<body><div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">🏫 EDEN ACADEMY</div>
+    <div class="login-title">윤리와 사상 학습앱</div>
+    <div class="login-sub">2027 수능특강 | 이든관리형학습센터</div>
+    <input type="password" class="login-input" id="pw-input" placeholder="비밀번호 입력" maxlength="8">
+    <button class="login-btn" onclick="tryLogin()">학습 시작 →</button>
+    <div class="login-err" id="login-err"></div>
+  </div>
+</div>
+<div id="app">
+  <header>
+    <div class="h-left">
+      <span class="eden-badge">EDEN</span>
+      <span class="h-title">2027 수능특강 윤리와 사상</span>
+    </div>
+    <span class="h-right" id="hprog">진행: 0 / 15 단원</span>
+  </header>
+  <div class="main-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+<script>
+const PW=['1234','0000','eden','2027','eden1','eden2','eden3','eden4','eden5','s2027','a2027','b2027','c2027','d2027'];
+
+/* ═══════════════════════════════════════════════
+   UNIT DATA  — Image 2 방식 계층 구조
+   parts > items > (keyTerms | blanks | conceptBox)
+   ═══════════════════════════════════════════════ */
+const UNITS=[
+{id:1,chap:"Ⅰ. 인간과 윤리 사상",tit:"인간과 윤리 사상",
+desc:"인간의 다양한 특성과 철학적 맥락, 인간 본성론(맹자·순자·고자), 윤리 사상과 사회사상의 관계를 학습합니다.",
+parts:[
+{tit:"01 인간의 다양한 특성",badge:"핵심개념",
+items:[
+{tit:"기본 특성 5가지",sub:"이성·도구·유희·문화·종교적 존재",
+kterms:[
+{t:"이성적 존재",d:"이성을 통해 자신과 세계를 이해하고 삶을 개선하는 존재"},
+{t:"도구적 존재",d:"신체적 한계를 극복하고 생활에 필요한 도구를 만들어 사용하는 존재"},
+{t:"유희적 존재",d:"재미와 즐거움 자체를 목적으로 하는 놀이를 하며 문화의 토대를 이루는 존재"},
+{t:"문화적 존재",d:"상징 체계로 언어·지식·예술 등 문화를 창조하고 후대에 계승하는 존재"},
+{t:"종교적 존재",d:"유한성을 깨닫고 초월적 존재를 믿거나 절대 진리에 대한 깨달음을 추구하는 존재"}],
+cbox:{lbl:"수능 핵심",txt:"사회적·서사적·윤리적 존재 특성이 주요 사상가 원전 지문과 함께 출제됨"}},
+{tit:"심화 특성 — 사상가 연결 (상위권)",sub:"아리스토텔레스·매킨타이어·칸트",
+blanks:[
+{b:"아리스토텔레스 → 인간은 본성적으로 국가(Polis)를 구성하는 ",w:"사회적 존재",a:"이다. 국가를 전체로, 인간을 그 부분으로 봄"},
+{b:"매킨타이어 → 개인의 정체성이 공동체 역사 속에서 형성된다는 ",w:"서사적 존재",a:"론. '나는 누군가의 아들이거나 딸이다'"},
+{b:"칸트 → 선악을 판단하고 도덕 법칙을 따르는 ",w:"윤리적 존재",a:"를 강조. '내 마음속 도덕 법칙'에 대한 경외심"}]}
+]},
+{tit:"02 인간 본성론 — 춘추전국시대",badge:"맹자·순자·고자",
+items:[
+{tit:"맹자의 성선설",sub:"선한 본성의 회복",
+blanks:[
+{b:"사단(四端): 측은지심·",w:"수오지심",a:"·사양지심·시비지심 — 선천적 도덕 감정의 네 싹"},
+{b:"본성의 선함은 '",w:"물이 항상 아래로 흐르는 것",a:"'에 비유됨"},
+{b:"잃어버린 본심을 되찾는 수양 → ",w:"구방심(求放心)",a:""},
+{b:"배우지 않고 아는 능력 ",w:"양지(良知)",a:", 생각 않고도 할 수 있는 능력 양능(良能)을 선천적으로 타고남"}],
+cbox:{lbl:"왕도정치",txt:"항산(恒産, 일정한 생업) → 항심(恒心, 도덕심) 유지 / 역성혁명(易姓革命): 군주가 인의를 해치면 교체 정당화"}},
+{tit:"순자의 성악설",sub:"예(禮)를 통한 교화",
+blanks:[
+{b:"인간의 선한 행동은 타고난 것이 아닌 인위적 후천적 노력 ",w:"위(僞)",a:"의 결과이다"},
+{b:"악한 본성을 선하게 변화시키는 것 → ",w:"화성기위(化性起僞)",a:""},
+{b:"성왕이 제정한 사회 규범인 ",w:"예(禮)",a:"를 배워 교화해야 한다"},
+{b:"하늘(天)을 자연 현상으로 보는 ",w:"천인분이(天人分二)",a:" 주장 (공자·맹자와 구별)"}]},
+{tit:"고자의 성무선악설",sub:"선악 무결정론",
+blanks:[
+{b:"인간의 본성은 여울물과 같아 ",w:"선악이 환경에 따라 결정",a:"됨 (성무선악설)"},
+{b:"'버드나무 소쿠리 논쟁': 고자는 본성을 ",w:"억눌러야",a:" 의로움 형성, 맹자는 인의는 본성 안에 내재한다고 반박"}]}
+]},
+{tit:"03 윤리사상과 사회사상의 관계",badge:"관계론",
+items:[
+{tit:"두 사상의 지향과 상호 보완",sub:"공통 목적: 인간다움과 행복 실현",
+blanks:[
+{b:"윤리 사상: '어떻게 살아야 하는가?' → ",w:"개인의 도덕적 삶",a:" 탐구"},
+{b:"사회사상: '어떤 사회가 정의로운가?' → ",w:"바람직한 사회의 모습",a:" 탐구"}],
+cbox:{lbl:"핵심 관계",txt:"상호 의존적·보완적 관계: 도덕적 사람들이 모여야 정의로운 사회가 되고, 정의로운 사회 제도 안에서 도덕적 인간이 되기 쉽다"}}
+]}
+],
+snotes:[
+{q:"[함정] 맹자와 순자의 공통점은?",a:"두 사람 모두 '후천적 수양을 통해 성인(聖人)이 될 수 있다'고 보았다. 맹자: 내면의 선을 확충 / 순자: 예(禮)로 교화. 방법의 차이만 있을 뿐!"},
+{q:"[키워드 매칭] 아리스토텔레스 vs 매킨타이어",a:"'국가는 전체, 인간은 부분' → 아리스토텔레스(사회적 존재) / '내 삶의 이야기는 공동체 이야기에 속한다' → 매킨타이어(서사적 존재)"},
+{q:"[학습 포인트] 순자 이해",a:"'순자=악함' 단순 암기 금지. '왜 악하다고 했는가?(이익을 좋아하고 다투기 때문)' + '어떻게 해결하려 했는가?(성왕이 만든 예로 교화)'라는 사고 회로 이해 필수!"}
+]},
+{id:2,chap:"Ⅱ. 동양과 한국 윤리 사상",tit:"유교와 인의 윤리",
+desc:"공자·맹자·순자의 선진 유교, 주희의 성리학(성즉리·격물치지), 왕수인의 양명학(심즉리·치양지·지행합일)을 비교합니다.",
+parts:[
+{tit:"01 공자 — 인(仁)과 예(禮)",badge:"인·예·정명·덕치",
+items:[
+{tit:"공자의 핵심 사상",sub:"유교 사상의 토대 정립",
+blanks:[
+{b:"인(仁)을 실현하기 위해 사욕을 극복하고 예로 돌아가는 것 → ",w:"극기복례(克己復禮)",a:""},
+{b:"각자가 신분·지위에 맞는 역할을 다해야 한다 → ",w:"정명(正名)",a:" (임금은 임금답게, 신하는 신하답게)"},
+{b:"덕과 예로 백성을 교화하는 통치 → ",w:"덕치(德治)",a:", 통치자 스스로 군자다운 인격을 닦는 수기안인(修己安人) 강조"},
+{b:"부모에 대한 효(孝)와 형제 우애를 근본으로 사회로 확장하는 것 → ",w:"충서(忠恕)",a:""}],
+cbox:{lbl:"공자의 경제관",txt:"재화의 적음보다 분배가 고르지 못함을 걱정 → 분배의 형평성 중시"}}
+]},
+{tit:"02 맹자 — 성선설과 왕도정치",badge:"사단·호연지기·역성혁명",
+items:[
+{tit:"맹자의 심화 개념",sub:"수양론과 왕도정치",
+kterms:[
+{t:"호연지기(浩然之氣)",d:"집의(集義)를 통해 기르는 지극히 크고 굳센 도덕적 기개. 이를 갖춘 자가 대인(大人)·대장부"},
+{t:"항산(恒産)과 항심(恒心)",d:"백성에게 일정한 생업(항산) 보장 → 도덕심(항심) 유지. 경제 안정이 도덕적 삶의 전제"},
+{t:"역성혁명(易姓革命)",d:"군주가 인의를 해치고 백성을 핍박하면 교체 가능. 민본 사상의 핵심"}]}
+]},
+{tit:"03 순자 — 성악설과 예치",badge:"화성기위·천인분이",
+items:[
+{tit:"맹자 vs 순자 — 예(禮)의 기원 비교",sub:"수능 핵심 쟁점",
+blanks:[
+{b:"맹자: 예(禮)는 내면의 ",w:"사양지심(본성)",a:"에서 우러나오는 것"},
+{b:"순자: 예(禮)는 고대 성왕이 만든 인위적·외면적 ",w:"사회 규범[僞]",a:"으로, 본성에 내재하지 않음"},
+{b:"그러나 두 사람 모두 후천적 수양으로 ",w:"성인(聖人)",a:"이 될 수 있다고 본 공통점 (수능 함정 주의!)"}]}
+]},
+{tit:"04 주희(성리학) — 성즉리·격물치지",badge:"이기론·거경궁리",
+items:[
+{tit:"이기론과 성즉리",sub:"만물의 원리 이해",
+blanks:[
+{b:"만물의 원리 이(理) + 재료 기(氣) → '",w:"본성이 곧 이치(성즉리, 性卽理)",a:"'"},
+{b:"맑고 순선한 이 자체의 본성 = ",w:"본연지성",a:" / 탁한 기(氣)에 담긴 현실 본성 = ",w:"기질지성",a:""}]},
+{tit:"주희의 수양론",sub:"격물치지·선지후행",
+kterms:[
+{t:"존천리거인욕",d:"사욕 제거 + 천리 보존 = 성리학 수양의 목표"},
+{t:"격물치지(格物致知)",d:"格=이르다(至), 物=사물 → 개별 사물의 이치를 탐구하여 앎을 지극히 함"},
+{t:"선지후행(先知後行)",d:"앎(知)이 도덕적 실천(行)보다 먼저 완성되어야 한다 — 왕수인과 정반대!"}]}
+]},
+{tit:"05 왕수인(양명학) — 심즉리·치양지",badge:"용장오도·지행합일",
+items:[
+{tit:"왕수인의 핵심 개념",sub:"마음이 곧 이치",
+blanks:[
+{b:"용장오도(龍場悟道): 이치는 외부 사물이 아닌 마음속에 있다 → '",w:"심즉리(心卽理)",a:"', '심외무리(心外無理)'"},
+{b:"타고난 도덕 자각 능력인 양지(良知)를 일상에서 적극 발휘 → ",w:"치양지(致良知)",a:""},
+{b:"앎은 행함의 시작, 행함은 앎의 완성 → ",w:"지행합일(知行合一)",a:""},
+{b:"왕수인의 格物致知: 格=",w:"바로잡다(正)",a:", 物=마음이 있는 일 → 내 마음의 사욕을 바로잡아 양지 실현"}]}
+]}
+],
+snotes:[
+{q:"[핵심 쟁점] 맹자 vs 순자 — 예(禮)의 기원",a:"맹자: 예는 내면 사양지심(본성)의 발현 / 순자: 예는 성왕이 만든 인위적[僞] 외면 규범. 그러나 두 사람 모두 예를 사회 규범으로 중시하고 누구나 성인이 될 수 있다고 본 공통점 필수 암기!"},
+{q:"[주희 vs 왕수인] 마음(心)의 위치",a:"주희: 心統性情(마음은 본성과 감정을 통괄). 이치는 본성(性)에 → 성즉리 / 왕수인: 마음 그 자체가 이치 → 심즉리. 外部 사물 탐구 불필요"},
+{q:"[格物致知 논쟁]",a:"주희: 格=이르다(至), 物=사물 → 개별 사물 이치 탐구 / 왕수인: 格=바로잡다(正), 物=마음이 있는 일 → 내 마음의 사욕을 바로잡아 양지 실현. 완전히 상반된 해석!"}
+]},
+{id:3,chap:"Ⅱ. 동양과 한국 윤리 사상",tit:"한국 유교와 심성론",
+desc:"이황(이기호발설), 이이(기발이승일도설·칠포사), 정약용(성기호설·단시설)을 비교합니다.",
+parts:[
+{tit:"01 이황(퇴계) — 이기호발설",badge:"이발이기수지",
+items:[
+{tit:"이기론: 이귀기천·이의 주재성",sub:"이(理)의 능동적 작용성 강조",
+blanks:[
+{b:"이황: 이(理)는 존귀하고 기(氣)는 비천하다 → ",w:"이귀기천(理貴氣賤)",a:""},
+{b:"이(理)는 기(氣)에 구속되지 않고 스스로 발현하는 능동적 작용성을 지닌다 → 이이와 결정적 차이!"}]},
+{tit:"사단칠정론: 이기호발설",sub:"연원의 엄격한 구분",
+kterms:[
+{t:"이발이기수지(理發而氣隨之)",d:"사단(四端) = 이(理)가 발하고 기(氣)가 따른 것 → 순수한 도덕 감정"},
+{t:"기발이이승지(氣發而理乘之)",d:"칠정(七情) = 기(氣)가 발하고 이(理)가 기를 탄 것 → 일상적 감정"}],
+cbox:{lbl:"이황의 핵심 결론",txt:"사단과 칠정은 연원(근원)이 근본적으로 달라 포함 관계가 성립하지 않는다!"}},
+{tit:"수양론: 경(敬)의 실천",sub:"주일무적·정제엄숙·상성성",
+kterms:[
+{t:"주일무적(主一無適)",d:"마음을 한곳에 집중하여 잡념 제거"},
+{t:"정제엄숙(整齊嚴肅)",d:"몸가짐을 단정하고 엄숙하게 유지"},
+{t:"상성성(常惺惺)",d:"항상 깨어 있는 정신 상태 유지"}]}
+]},
+{tit:"02 이이(율곡) — 기발이승일도설",badge:"칠포사(七包四)",
+items:[
+{tit:"이기론: 이기지묘·이통기국",sub:"통합적 현실주의 관점",
+blanks:[
+{b:"이와 기는 둘이면서 하나인 오묘한 묘합의 관계 → ",w:"이기지묘(理氣之妙)",a:""},
+{b:"이(理)는 형태 없고 무위(無爲)이므로 만물에 두루 통한다 → ",w:"이통(理通)",a:""},
+{b:"기(氣)는 형태 있고 유위(有爲)이므로 시공간 제약을 받는다 → ",w:"기국(氣局)",a:""}]},
+{tit:"사단칠정론: 기발이승일도설",sub:"칠정이 사단을 포함(칠포사)",
+blanks:[
+{b:"발(發)하는 것은 오직 기(氣)뿐, 이(理)는 스스로 발할 수 없다 → ",w:"기발이승일도설(氣發理乘一途說)",a:""},
+{b:"칠정이 알맞게 조절될 때 나타나는 선한 부분 = 사단 → ",w:"칠정이 사단을 포함(칠포사)",a:""}],
+cbox:{lbl:"이이의 수양론",txt:"기질을 맑게 변화시키는 교기질(矯氣質) + 하늘의 참된 이치인 성(誠)에 이름 강조"}}
+]},
+{tit:"03 정약용(다산) — 성기호설·단시설",badge:"실학",
+items:[
+{tit:"성기호설과 자주지권",sub:"새로운 인성론",
+blanks:[
+{b:"인간의 본성(性)은 이치(理)가 아니라 선을 좋아하고 악을 미워하는 ",w:"기호(嗜好)",a:"이다"},
+{b:"동물과 공통된 육체적 욕구 → ",w:"형구(形軀)의 기호",a:""},
+{b:"인간만의 도덕적 경향성 → ",w:"영지(靈知)의 기호",a:""},
+{b:"하늘이 부여한 자유의지 → ",w:"자주지권(自主之權)",a:". 도덕적 책임의 근거"}]},
+{tit:"단시설(端始說) — 사덕의 후천성",sub:"성리학과의 결정적 차이",
+blanks:[
+{b:"사단은 도덕 행위의 '시작[始]'일 뿐 → ",w:"단시설(端始說)",a:""},
+{b:"인의예지(사덕)는 선천적 본성이 아니라 사단을 꾸준히 실천[行事]한 결과 → ",w:"후천적 덕",a:"이다"}]}
+]}
+],
+snotes:[
+{q:"[이황 vs 이이 공통점 3가지]",a:"① 사단과 칠정은 모두 정(情)이다 ② 수양으로 누구나 성인이 될 수 있다 ③ 이(理)와 기(氣)는 물리적으로 분리되지 않고 항상 함께 존재한다"},
+{q:"[핵심 쟁점] 사단은 칠정에 포함되는가?",a:"이황: 연원이 달라 포함 관계 없는 별개의 감정(이발↔기발) / 이이: 칠정이 사단을 포함(칠포사). 수능에서 가장 자주 출제되는 이황·이이의 결정적 차이!"},
+{q:"[정약용 킬러] '행사(行事) 이후에 사덕이 성립한다'는 누구?",a:"정약용. 맹자의 사단(선한 마음) 선천성은 인정하지만, 인의예지(사덕)가 선천적이라는 성리학 핵심 명제는 단호히 부정했다!"}
+]},
+{id:4,chap:"Ⅱ. 동양과 한국 윤리 사상",tit:"불교와 자비 및 화합의 윤리",
+desc:"초기 불교(연기·사성제·팔정도), 대승 불교(용수·세친·혜능), 한국 불교(원효·의천·지눌)를 학습합니다.",
+parts:[
+{tit:"01 초기 불교 — 석가모니",badge:"연기·삼법인·사성제",
+items:[
+{tit:"연기(緣起)와 삼법인",sub:"불교 세계관의 핵심",
+blanks:[
+{b:"모든 존재는 원인[因]과 조건[緣]에 의해 생겨난다 → ",w:"연기(緣起)",a:""},
+{b:"세상 모든 것은 끊임없이 변화한다 → ",w:"제행무상(諸行無常)",a:""},
+{b:"고정불변하는 자아나 실체는 없다 → ",w:"제법무아(諸法無我)",a:""},
+{b:"집착하면 모든 삶이 고통이다 → ",w:"일체개고(一切皆苦)",a:""}]},
+{tit:"사성제(四聖諦)와 팔정도",sub:"고통의 원인과 해결책",
+kterms:[
+{t:"고제(苦諦)",d:"현실의 삶은 고통(생로병사 등)이다"},
+{t:"집제(集諦)",d:"고통의 원인은 무명(無明)과 애욕의 집착이다"},
+{t:"멸제(滅諦)",d:"집착이 소멸한 궁극의 평화 상태 = 열반(해탈)"},
+{t:"도제(道諦)",d:"중도(中道)의 팔정도를 통해 열반에 이름"},
+{t:"삼학(三學)",d:"팔정도의 체계화: 계율(戒)·선정(定)·지혜(慧)"}]}
+]},
+{tit:"02 대승 불교 — 용수·세친·혜능",badge:"보살·공(空)·유식·선종",
+items:[
+{tit:"대승 불교의 핵심 개념",sub:"중생 구제와 깨달음",
+blanks:[
+{b:"위로 깨달음, 아래로 중생 구제 → 이상적 인간상 ",w:"보살(菩薩)",a:""},
+{b:"집착 없이 조건 없이 돕는 것 → ",w:"무주상보시(無住相布施)",a:""},
+{b:"용수(중관): 모든 현상에 자성(自性) 없음 → ",w:"공(空)",a:" 사상, 중도(中道) 강조"},
+{b:"세친(유식): 모든 것은 마음[識]이 만든 표상 → ",w:"일체유심조·유식무경",a:""},
+{b:"혜능(선종): 자신의 맑은 본성을 직관하여 단박에 깨달음 → ",w:"돈오(頓悟)",a:"·견성성불"}]}
+]},
+{tit:"03 한국 불교 — 원효·의천·지눌",badge:"화쟁·교관겸수·돈오점수",
+items:[
+{tit:"세 사상가 핵심 비교",sub:"통합과 조화의 한국 불교",
+kterms:[
+{t:"원효 — 일심(一心)·화쟁(和諍)",d:"진여문과 생멸문은 하나의 마음(일심). 종파 간 원융회통하여 다툼 조화"},
+{t:"의천 — 교관겸수(敎觀兼修)",d:"경전 교학 수행(敎) + 참선 수행(觀) 병행. 교종 입장에서 선종 통합"},
+{t:"지눌 — 돈오점수(頓悟漸修)·정혜쌍수",d:"단박에 깨달음(돈오) 후 오랜 습기(習氣) 소멸(점수). 선정(定)+지혜(慧)를 함께 닦음. 선교일원(禪敎一元)"}]}
+]}
+],
+snotes:[
+{q:"[핵심 함정] 연기설은 숙명론·결정론인가?",a:"(X) 연기법 자각 + 팔정도 실천이라는 주체적 노력으로 누구나 해탈 가능. 연기설 ≠ 숙명론!"},
+{q:"[용수 vs 세친] 식(識)의 존재 여부",a:"공통: 무자성(無自性) 동의 / 차이: 용수는 현상 자체의 공(空)함 강조 / 세친은 외부 실재는 공(空)하지만 이를 인식하는 '식(識)' 자체는 존재한다고 봄"},
+{q:"[키워드 매칭] 한국 불교 3인방",a:"'진여문·생멸문·원융회통·화쟁' → 원효 / '교관겸수·내외겸전' → 의천 / '돈오점수·정혜쌍수·선교일원' → 지눌"}
+]},
+{id:5,chap:"Ⅱ. 동양과 한국 윤리 사상",tit:"도가·도교 윤리 사상",
+desc:"노자의 도(道)와 무위자연, 장자의 제물·소요유, 도교의 전개와 한국 도가 사상을 학습합니다.",
+parts:[
+{tit:"01 노자 — 도(道)와 무위자연",badge:"상선약수·소국과민",
+items:[
+{tit:"도(道)의 개념과 핵심 사상",sub:"만물의 근원과 무위의 다스림",
+blanks:[
+{b:"도(道)는 만물의 근원, 언어로 규정 불가 → '",w:"도가도 비상도(道可道 非常道)",a:"'"},
+{b:"억지로 꾸미지 않는 이상적 통치 → ",w:"무위지치(無爲之治)",a:""},
+{b:"최고의 선은 물과 같다 → ",w:"상선약수(上善若水)",a:": 겸손하고 다투지 않는 덕"},
+{b:"영토가 작고 백성이 적은 이상 사회 → ",w:"소국과민(小國寡民)",a:": 문명의 이기를 사용하지 않음"}]}
+]},
+{tit:"02 장자 — 제물·소요유·물아일체",badge:"좌망·심재",
+items:[
+{tit:"장자의 핵심 개념",sub:"정신적 절대 자유의 경지",
+kterms:[
+{t:"제물(齊物)",d:"도의 관점에서 만물은 차별 없이 평등. 선악·미추·시비는 인간 편견이 만든 상대적 환상"},
+{t:"좌망(坐忘)",d:"조용히 앉아 신체 존재마저 잊고 일체의 인위적인 것들을 잊는 수양법"},
+{t:"심재(心齋)",d:"잡념과 편견을 없애고 마음을 완전히 비워 허(虛)의 상태 유지"},
+{t:"소요유(逍遙遊)",d:"세속적 분별을 초월하여 자연 섭리에 몸을 맡기는 정신적 절대 자유. 물아일체(物我一體) 경험"},
+{t:"이상적 인간상",d:"지인(至人)·진인(眞人)·신인(神人): 무기(無己)·무공(無功)·무명(無名)의 경지"}]}
+]},
+{tit:"03 도교와 한국 도가",badge:"재초·공과격",
+items:[
+{tit:"도교의 전개와 한국 수용",sub:"황로학파·현학·재초",
+blanks:[
+{b:"전한 시대: 황제와 노자를 숭상하는 ",w:"황로학파",a:" / 후한: 오두미교·태평도 / 위진: 청담(淸談)과 죽림칠현"},
+{b:"국가 차원에서 재앙을 물리치고 복을 비는 의례 → ",w:"재초(齋醮)",a:""},
+{b:"유교·불교·도교 융합, 선악을 점수로 기록하는 → ",w:"공과격(功過格)",a:""}]}
+]}
+],
+snotes:[
+{q:"[유교 vs 도가] '성인(聖人)' 개념의 차이",a:"유교의 성인: 인의예지를 완벽히 실천하는 인위적 도덕의 완성자 / 도가의 성인: 인위적 도덕을 버리고 자연 순리에 따르는 자. '성인'이라는 단어만 보고 유교라 판단하면 킬러 함정!"},
+{q:"[노자 vs 장자] 키워드 분별",a:"'무위지치·상선약수·소국과민·통치자의 다스림' → 노자 / '제물·좌망·심재·소요유·물아일체·개인의 정신적 해탈' → 장자"},
+{q:"[도가 함정] 도는 오감으로 파악 가능한가?",a:"(X) 도는 형체가 없어 오감으로 파악 불가. '도덕적 본성을 확충'은 유교(맹자) 논리 → 도가에서는 오답!"}
+]},
+{id:6,chap:"Ⅱ. 동양과 한국 윤리 사상",tit:"한국과 동양 윤리의 의의",
+desc:"유·불·도의 이상적 인간상 비교, 한국 사상의 연원·특징, 동양 윤리의 현대적 의의를 학습합니다.",
+parts:[
+{tit:"01 동양 3대 이상적 인간상",badge:"군자·보살·지인",
+items:[
+{tit:"유·불·도 이상적 인간상 비교",sub:"수능 통합형 출제 포인트",
+blanks:[
+{b:"유교 → 인의(仁義)를 실천하고 사회적 책무를 이행하는 ",w:"군자(君子)",a:""},
+{b:"불교 → 상구보리·하화중생을 실천하는 ",w:"보살(菩薩)",a:""},
+{b:"도가 → 자연의 도(道)와 흐름에 따라 겸허하게 살아가는 ",w:"지인(至人)",a:"(진인·신인·천인·성인으로도 불림)"}],
+cbox:{lbl:"현대적 의의",txt:"유교: 책임 있는 시민 정신 / 불교: 생명 존중·이웃 사랑·연기적 자연관 / 도가: 다양성 존중·생태계 보호 시사"}}
+]},
+{tit:"02 한국 윤리 사상의 연원과 특징",badge:"홍익인간·화합",
+items:[
+{tit:"한국 사상 4대 특징",sub:"건국 신화·무속 신앙의 시사점",
+kterms:[
+{t:"인본주의 정신",d:"홍익인간(弘益人間): 널리 인간을 이롭게 함 — 개방적 보편적 인본주의"},
+{t:"현세 지향성·평화 애호",d:"무속 신앙: 현실 안녕 중시, 철저히 현세 지향적. 신과 인간의 평화로운 공존"},
+{t:"화합과 조화의 정신",d:"원효 화쟁, 의천 교관겸수, 지눌 정혜쌍수, 신흥 종교의 유·불·도 통합 사상"},
+{t:"자연 친화·생명 존중",d:"자연을 경외의 대상으로 보며 천인합일(天人合一) 지향"}]}
+]},
+{tit:"03 동양 윤리의 현대적 의의",badge:"이기주의·환경문제 해결",
+items:[
+{tit:"현대 문제 해결의 열쇠",sub:"동양 사상의 현대적 적용",
+blanks:[
+{b:"유교의 ",w:"천인합일(天人合一)",a:", 불교의 연기(인드라망), 도가의 만물제동(萬物齊同) → 자연 파괴·환경 문제의 대안"},
+{b:"동양 사상은 개인을 ",w:"공동체 관계망 안에서 의미 있는 존재",a:"로 보며 이기주의 치유"},
+{b:"[함정] 동양 사상은 개인의 가치를 ",w:"경시하지 않는다",a:"! 전체주의적 희생 요구 사상이 절대 아님!"}]}
+]}
+],
+snotes:[
+{q:"[함정] 단군 신화는 내세의 구원을 강조하는가?",a:"(X) 한국의 건국 신화와 무속 신앙은 철저히 현세의 안녕과 평화를 지향한다."},
+{q:"[지인(도가) vs 군자(유교)] 시비 분별 여부",a:"지인: 시비선악 분별 초월, 인위적 잣대 버림 → '시비를 명확히 분별한다'는 선지는 도가에서 오답(X) / 군자: 인의로 시비선악 엄격히 분별 + 사회적 책임 수행"}
+]}
+];
+const UNITS2=[
+{id:7,chap:"Ⅲ. 서양 윤리 사상",tit:"서양 윤리의 연원과 덕 있는 삶",
+desc:"소피스트·소크라테스 대립, 플라톤의 이데아·철인 정치, 아리스토텔레스의 목적론·중용을 학습합니다.",
+parts:[
+{tit:"01 소피스트 vs 소크라테스",badge:"상대주의 vs 보편주의",
+items:[
+{tit:"소피스트 — 윤리적 상대주의",sub:"인간 삶·윤리 문제에 관심",
+blanks:[
+{b:"도덕규범은 다양하며 보편타당한 기준은 존재하지 않는다 → ",w:"윤리적 상대주의",a:""},
+{b:"프로타고라스: '인간은 모든 것의 척도' → ",w:"개인의 지각·경험",a:"이 진리·도덕 판단의 기준"},
+{b:"설득 기술(수사학)을 가르침 → 부·명예 등 세속적 성공 추구"}]},
+{tit:"소크라테스 — 윤리적 보편주의",sub:"보편적 도덕 탐구의 시작",
+blanks:[
+{b:"모든 시대·사회에 적용되는 진리 존재 → ",w:"이성으로 파악 가능",a:""},
+{b:"자신의 무지를 인식할 때 영혼을 돌보며 성찰 시작 → '",w:"너 자신을 알라",a:"'"},
+{b:"이성을 활용한 대화·논쟁으로 보편적 진리에 도달 → ",w:"문답법(산파술)",a:""},
+{b:"참된 앎[知]=덕[德], 유덕한 사람=행복[福] → ",w:"지덕복 합일설",a:""},
+{b:"모든 악행은 무지(無知)에서 비롯 → ",w:"지행합일설",a:"(소크라테스)"}]}
+]},
+{tit:"02 플라톤 — 이데아론과 철인 정치",badge:"선의 이데아·사주덕",
+items:[
+{tit:"이데아론과 이원론적 세계관",sub:"동굴의 비유",
+blanks:[
+{b:"현상계(불완전·가변) vs 이데아계(완전·영원불변). 최고 이데아 = '",w:"선의 이데아(좋음의 이데아)",a:"'"},
+{b:"동굴의 비유: 그림자(현상계)에서 벗어나 태양(선의 이데아)을 인식하는 삶"}]},
+{tit:"영혼론과 사주덕(四主德)",sub:"이성·기개·욕구의 조화",
+blanks:[
+{b:"이성 → ",w:"지혜",a:" / 기개 → ",w:"용기",a:" / 욕구 → ",w:"절제",a:" (세 계층 모두의 공통 덕!)"},
+{b:"세 부분의 조화 → ",w:"정의(正義)",a:"의 덕 실현 → 행복한 삶"}]},
+{tit:"이상 국가론 — 철인 정치",sub:"수호자 계층의 무소유",
+blanks:[
+{b:"선의 이데아를 인식한 철학자가 통치 → ",w:"철인 정치",a:""},
+{b:"수호자 계층(통치자+방위자)만 사유 재산 없음 / ",w:"생산자 계층",a:"은 사유 재산 허용! (함정 주의)"}]}
+]},
+{tit:"03 아리스토텔레스 — 목적론과 덕 윤리",badge:"에우다이모니아·중용",
+items:[
+{tit:"행복론과 덕의 분류",sub:"궁극적 최고선은 행복",
+blanks:[
+{b:"궁극적 최고선 = ",w:"행복(에우다이모니아)",a:": 이성이 탁월하게 발휘되는 덕에 따르는 영혼의 활동"},
+{b:"지성적 덕 → ",w:"이론적 학습·교육",a:"으로 형성 / 품성적 덕 → ",w:"반복과 습관화",a:"로 형성"}]},
+{tit:"중용(中庸)과 아크라시아",sub:"소크라테스 지행합일 보완",
+blanks:[
+{b:"중용(中庸) = 과도함과 부족함 사이의 적절한 상태. ",w:"산술적 중간값이 아님",a:"! 실천적 지혜가 파악하는 적절성"},
+{b:"그 자체로 악한 것(파렴치·질투·절도·살인)에는 ",w:"중용이 없다",a:"!"},
+{b:"선을 알면서도 의지가 나약하여 악을 행할 수 있다 → ",w:"아크라시아(의지의 나약함)",a:""}]}
+]}
+],
+snotes:[
+{q:"[최고 오답률] 알면서 고의로 악을 행할 수 있는가?",a:"소크라테스: 불가(모든 악행=무지에서 비롯) / 아리스토텔레스: 가능(아크라시아=의지의 나약함). 가장 많이 틀리는 대비 문항!"},
+{q:"[플라톤 함정] '절제'는 생산자만의 덕?",a:"(X) 절제는 통치자·방위자·생산자 세 계층 모두의 공통 덕!"},
+{q:"[아리스토텔레스 함정] 모든 행동에 중용이 존재하는가?",a:"(X) 파렴치·질투·절도·살인처럼 그 자체로 악한 것에는 중용이 성립하지 않는다!"}
+]},
+{id:8,chap:"Ⅲ. 서양 윤리 사상",tit:"행복 추구와 신앙",
+desc:"에피쿠로스·스토아학파(헬레니즘), 아우구스티누스·아퀴나스(중세 그리스도교), 루터·칼뱅(프로테스탄티즘)을 학습합니다.",
+parts:[
+{tit:"01 헬레니즘 — 에피쿠로스·스토아",badge:"아타락시아·아파테이아",
+items:[
+{tit:"에피쿠로스 — 평정심(아타락시아)",sub:"쾌락주의의 참된 의미",
+blanks:[
+{b:"최고선 = 몸의 고통 없고 마음의 불안 없는 상태 → ",w:"아타락시아(Ataraxia, 평정심)",a:""},
+{b:"욕구 분류: ①자연적·필수적(식욕)→충족 ②자연적·비필수적→절제 ③비자연적·비필수적(부·명예)→",w:"제거",a:""},
+{b:"공적 정치 활동 회피, 친구들과 우정 나누는 ",w:"은둔적 삶",a:" 권장"}]},
+{tit:"스토아학파 — 부동심(아파테이아)·세계 시민주의",sub:"이성에 따르는 금욕주의",
+kterms:[
+{t:"로고스(Logos)",d:"우주 만물을 지배하는 이성=신=자연. 범신론적 세계관. 이성은 신·자연·인간 모두의 공통 본성"},
+{t:"아파테이아(Apatheia, 부동심)",d:"이성을 마비시키는 정념(파토스)을 제거하여 어떤 상황에도 동요하지 않는 경지"},
+{t:"세계 시민주의",d:"만민이 평등한 이성을 가지므로 모든 인간을 동등하게 대우. 각자의 사회적 역할·의무 충실"}]}
+]},
+{tit:"02 중세 그리스도교 — 아우구스티누스·아퀴나스",badge:"신앙과 이성의 조화",
+items:[
+{tit:"아우구스티누스 — 플라톤 수용",sub:"사랑의 윤리와 신국론",
+blanks:[
+{b:"악 = 신이 창조한 실체가 아니라 인간이 자유 의지를 남용한 결과인 '",w:"선의 결여(결핍)",a:"'"},
+{b:"물질은 '사용(use)', 오직 신만이 궁극 목적으로서 '",w:"향유(享有)",a:"'의 대상"}]},
+{tit:"아퀴나스 — 아리스토텔레스 수용",sub:"자연법 윤리",
+kterms:[
+{t:"영원법→자연법→실정법",d:"위계: 신의 법칙(영원법) → 이성으로 파악된 자연법 → 인간이 만든 실정법(인간법)"},
+{t:"자연법 제1원리",d:"'선을 행하고 악을 피하라' — 자기 보존·종족 보존·진리 파악·사회생활 영위의 자연적 성향에 근거"},
+{t:"완전한 행복(지복)",d:"자연적 덕만으로는 현세의 불완전한 행복. 종교적 덕(믿음·소망·사랑)+신의 은총 → 내세에서 완전한 행복"}]}
+]},
+{tit:"03 프로테스탄티즘 — 루터·칼뱅",badge:"종교개혁",
+items:[
+{tit:"루터와 칼뱅의 핵심",sub:"근대 자본주의의 사상적 기반",
+blanks:[
+{b:"루터: 신과 인간이 직접 소통 → ",w:"만인 사제주의",a:". 오직 믿음·은총·성서"},
+{b:"칼뱅: 구원자 이미 결정 → ",w:"예정설",a:""},
+{b:"세속 직업을 신의 거룩한 부름으로 여기는 ",w:"직업 소명설",a:" → 근대 자본주의 사상적 기반"}]}
+]}
+],
+snotes:[
+{q:"[에피쿠로스 함정] 쾌락 = 방탕한 감각 충족?",a:"(X) 에피쿠로스: 결핍의 고통 제거 후 쾌락은 더 이상 증가하지 않는다. 무한 욕망 충족은 오히려 고통 야기!"},
+{q:"[스토아 함정] '모든 감정'을 제거하라고 했나?",a:"(X) 이성에 기초한 자연스러운 정서(부모의 자식 사랑)는 인정. 이성을 방해하는 충동적·병적 정념(파토스)만 제거 지향!"},
+{q:"[아퀴나스 vs 아리스토텔레스] 행복의 차이",a:"아퀴나스: 자연적 덕만으로 현세의 '불완전한 행복' / 종교적 덕+신의 은총으로 '내세'에서만 완전한 행복(지복). 아리스토텔레스: 현세에서 덕의 실천으로 행복 가능!"}
+]},
+{id:9,chap:"Ⅲ. 서양 윤리 사상",tit:"도덕적 판단의 근거: 이성과 감정",
+desc:"베이컨(귀납)·데카르트(연역), 스피노자(필연론·신=자연), 흄(감정·공감)을 학습합니다.",
+parts:[
+{tit:"01 경험주의 vs 이성주의",badge:"귀납법 vs 연역법",
+items:[
+{tit:"베이컨(경험주의)과 데카르트(이성주의)",sub:"근대 서양 사상의 두 갈래",
+kterms:[
+{t:"베이컨 — 귀납법",d:"'아는 것이 힘이다' 관찰·실험으로 자연 지배. 우상론(편견·선입견 타파). 개별 사례 → 일반 원리"},
+{t:"데카르트 — 연역법",d:"방법적 회의 → '나는 생각한다 고로 나는 존재한다' = 철학 제1원리. 확실한 원리 → 개별 진리"}]}
+]},
+{tit:"02 스피노자 — 신=자연=실체",badge:"필연론·자유의지 부정",
+items:[
+{tit:"스피노자의 핵심 사상",sub:"범신론과 철저한 필연론",
+blanks:[
+{b:"세계의 유일한 실체 = ",w:"신(자연)",a:". 인간 포함 모든 사물은 신의 양태(Mode)에 불과"},
+{b:"모든 것은 필연적 인과 질서로 결정 → ",w:"자유 의지는 인간의 착각",a:""},
+{b:"우주의 필연적 질서를 이성으로 완벽히 이해(관조)할 때 얻는 최고의 행복 → '",w:"신에 대한 지적 사랑",a:"'"},
+{b:"필연성을 이성으로 극복하는 것이 아니라, ",w:"인식하고 받아들임(관조)",a:"으로써 마음의 평화를 얻음"}]}
+]},
+{tit:"03 흄 — 감정이 도덕의 근거",badge:"공감·사회적 유용성",
+items:[
+{tit:"흄의 도덕론",sub:"시인·부인·공감",
+kterms:[
+{t:"'이성은 감정의 노예'",d:"이성은 수단만 알려줄 뿐 행동의 직접 동기가 될 수 없다. 동기 = 감정(정념)"},
+{t:"시인(是認)과 부인(否認)",d:"쾌감→도덕적으로 선하다고 시인 / 불쾌감→악하다고 부인. '도덕성은 판단되기보다 느껴지는 것'"},
+{t:"공감(Sympathy)",d:"타인의 행복·불행을 함께 느끼는 보편적 심리 기제. 사회 전체 이익에 기여하는 행위를 보면 다 함께 쾌감 → 공리주의의 모태"}]}
+]}
+],
+snotes:[
+{q:"[스피노자 함정] 필연적 운명을 이성으로 극복할 수 있나?",a:"(X) 자연의 법칙을 변화시키는 것이 아니라, 그것이 필연적임을 '인식하고 받아들임(관조)'으로써 마음의 평화를 얻는 것!"},
+{q:"[흄 함정1] 이성은 도덕과 아무 관련 없나?",a:"(X) 이성은 직접 동기는 못 되지만, 감정이 목적 달성에 필요한 수단·인과 관계 정보를 간접적으로 제공한다."},
+{q:"[흄 함정2] 덕과 악덕은 사물 자체에 객관적으로 내재하나?",a:"(X) 덕·악덕은 인간 마음 속에서 발생하는 감정적 반응(쾌/불쾌). 외부 사물에 물리적 속성처럼 존재하지 않음!"}
+]},
+{id:10,chap:"Ⅲ. 서양 윤리 사상",tit:"옳고 그름의 기준: 의무와 결과",
+desc:"칸트의 의무론·정언명령, 로스의 조건부 의무론, 벤담·밀의 공리주의를 학습합니다.",
+parts:[
+{tit:"01 칸트의 의무론",badge:"선의지·정언명령",
+items:[
+{tit:"선의지와 의무의 개념",sub:"동기 중심의 도덕론",
+blanks:[
+{b:"세상에서 무제한적으로 선한 것은 오직 ",w:"선의지(善意志)",a:"뿐이다"},
+{b:"동정심(경향성)에 의한 행위 ≠ 도덕적 가치. 오직 '",w:"의무로부터의 행위",a:"'만이 도덕적 가치를 지닌다"}]},
+{tit:"정언 명령의 두 핵심 정식",sub:"보편 법칙·인간성의 정식",
+kterms:[
+{t:"보편 법칙의 정식",d:"'네 의지의 준칙이 보편적 입법 원리가 될 수 있도록 행위하라' — 거짓 약속은 보편화 시 모순 → 비도덕"},
+{t:"인간성의 정식",d:"'모든 인간의 인격을 결코 단순히 수단으로만 대하지 말고 동시에 목적으로 대하라' — 인간 존엄성"},
+{t:"로스의 조건부 의무론",d:"두 의무 충돌 시 직관으로 더 중요한 의무(실제적 의무)를 판단. 언제나 지켜야 할 단일 절대 의무는 없다"}]}
+]},
+{tit:"02 공리주의 — 벤담·밀",badge:"최대 다수 최대 행복",
+items:[
+{tit:"벤담(양적)과 밀(질적) 공리주의",sub:"결과 중심의 도덕론",
+blanks:[
+{b:"벤담: '",w:"최대 다수의 최대 행복",a:"'이 도덕의 최고 원리. 쾌락의 질적 차이 없음(양만 다름)"},
+{b:"벤담의 쾌락 계산 기준 7가지: 강도·지속성·확실성·근접성·다산성·순수성·",w:"범위",a:""},
+{b:"밀: '만족한 돼지보다 불만족한 인간이 낫다' → 정신적 쾌락이 감각적 쾌락보다 질적으로 ",w:"우월",a:""},
+{b:"행위 공리주의: 개별 행위의 결과 직접 계산 / 규칙 공리주의: 최대 행복을 가져오는 ",w:"규칙",a:"에 일치하는 행위가 옳음"}]}
+]}
+],
+snotes:[
+{q:"[칸트 함정1] 동정심에 의한 자선 = 도덕적인가?",a:"(X) 동정심(경향성)에 의한 행위는 도덕적 가치 없음. 오직 '의무로부터의 행위'만이 도덕적. 칸트 최빈출 함정!"},
+{q:"[칸트 함정2] 도덕적 의무와 행복은 양립 불가능?",a:"(X) 칸트는 행복 자체를 금지하지 않았다. 다만 의무가 문제될 때 행복을 판단 근거에서 배제해야 할 뿐!"},
+{q:"[공리주의 오개념] 공리주의 = 이기주의?",a:"(X) 나와 타인의 쾌락을 동등하게 계산하는 '사회적 쾌락주의'. 사회 전체의 이익=개개인 이익의 총합!"}
+]},
+{id:11,chap:"Ⅲ. 서양 윤리 사상",tit:"실존주의와 실용주의",
+desc:"키르케고르·사르트르·하이데거·야스퍼스(실존주의)와 제임스·듀이(실용주의)를 학습합니다.",
+parts:[
+{tit:"01 실존주의",badge:"주체성·결단",
+items:[
+{tit:"키르케고르 — 유신론적 실존주의",sub:"신 앞에 선 단독자",
+blanks:[
+{b:"불안과 절망은 일상적 획일화에서 벗어나는 ",w:"참된 실존 회복의 계기",a:""},
+{b:"심미적 실존(쾌락→절망) → 윤리적 실존(규범→불완전성 자각·절망) → ",w:"종교적 실존",a:"(신 앞의 단독자 결단→절망 극복)"},
+{b:"주체적 결정을 회피할 때 빠지는 절망 → '",w:"죽음에 이르는 병",a:"'"}]},
+{tit:"사르트르 — 무신론적 실존주의",sub:"실존은 본질에 앞선다",
+blanks:[
+{b:"신 부정 → 인간은 먼저 던져진(실존) 후 스스로 본질 만듦 → '",w:"실존은 본질에 앞선다",a:"'"},
+{b:"자유와 책임의 무거움에서 도망치는 태도 → '",w:"불성실(Bad Faith)",a:"' 거부"}]},
+{tit:"하이데거·야스퍼스",sub:"죽음의 직시와 한계 상황",
+kterms:[
+{t:"현존재(Dasein) — 하이데거",d:"자신의 존재 의미를 묻는 인간. '죽음 앞으로 미리 달려감'으로 참된 실존 회복"},
+{t:"한계 상황 — 야스퍼스",d:"피할 수 없는 상황(죽음·고통·죄책감)을 직시·결단 → 초월자(신) 경험, 참된 실존에 이름"}]}
+]},
+{tit:"02 실용주의 — 제임스·듀이",badge:"현금 가치·도구주의",
+items:[
+{tit:"실용주의의 핵심 개념",sub:"현실적 유용성과 성장",
+kterms:[
+{t:"제임스 — 현금 가치(Cash Value)",d:"지식·관념은 실제 생활에서 유용한 결과를 산출할 때 진리로서의 가치를 지님. 진리는 절대적이지 않다"},
+{t:"듀이 — 도구주의",d:"지식·이론은 일상 문제 해결을 위한 도구(수단). 고정불변 절대적 최고선 부정"},
+{t:"'성장이 유일한 도덕적 목적'",d:"개선되고 있다면 선한 사람, 타락하고 있다면 악한 사람. 민주주의를 지성적 문제 해결의 최선 제도로 옹호"}]}
+]}
+],
+snotes:[
+{q:"[키르케고르 vs 사르트르] 신의 존재 여부",a:"키르케고르(유신론): 신 앞에 홀로 서서 결단 / 사르트르(무신론): 신 부정, 인간은 스스로 본질 만드는 전적 자유와 책임. '절대자에 의지하는가?' → 키르케고르 O, 사르트르 X"},
+{q:"[실존주의] 불안과 절망은 부정적인 것?",a:"(X) 실존주의에서 불안·절망·한계 상황은 일상적 획일화에서 벗어나는 원동력. '참된 실존을 회복하기 위한 필수적 계기'!"},
+{q:"[듀이 킬러] '절대적 최고선이 존재하는가?'",a:"(X) 듀이는 고정불변 절대적 최고선 부정. 모든 도덕 판단은 상황에 따라 수정 가능한 '가설'!"}
+]},
+{id:12,chap:"Ⅳ. 사회사상",tit:"사회사상과 이상 사회",
+desc:"공자의 대동 사회, 노자의 소국과민, 플라톤·모어·베이컨·마르크스·롤스의 이상 사회를 비교합니다.",
+parts:[
+{tit:"01 동양의 이상 사회론",badge:"대동·소국과민",
+items:[
+{tit:"공자의 대동 사회 vs 노자의 소국과민",sub:"도덕 공동체 vs 무위의 자연 사회",
+blanks:[
+{b:"공자의 대동 사회: 도덕·능력 갖춘 성인이 선출되고 사회적 약자를 배려하는 ",w:"도덕 공동체",a:""},
+{b:"[함정] 대동 사회는 지배층·피지배층의 구분, 신분 차등(정명)을 ",w:"부정한 것이 아니다",a:"!"},
+{b:"노자의 소국과민: 통치자는 ",w:"무위(無爲)의 다스림",a:", 문명의 이기 배격, 무지무욕의 소박한 삶"}]}
+]},
+{tit:"02 서양의 이상 사회론",badge:"5가지 이상 사회 비교",
+items:[
+{tit:"5가지 이상 사회 핵심 비교",sub:"플라톤·모어·베이컨·마르크스·롤스",
+kterms:[
+{t:"플라톤의 정의로운 국가",d:"철인 통치. 수호자 계층(통치자+방위자)만 사유 재산·처자식 공유. 생산자 계층은 사유 재산 허용!"},
+{t:"토마스 모어의 유토피아",d:"사유 재산 폐지, 하루 6시간 노동, 공동 창고에서 필요한 만큼 분배. 법률·대표자·제도 있는 국가 체제 유지!"},
+{t:"베이컨의 뉴 아틀란티스",d:"솔로몬 학술원 중심의 과학 기술 유토피아. 자연 지배로 물질적 풍요 실현"},
+{t:"마르크스의 공산 사회",d:"사유 재산·계급·국가 모두 소멸. '능력에 따라 일하고 필요에 따라 분배'"},
+{t:"롤스의 정의로운 사회",d:"절차적 공정성, 평등한 기본적 자유 보장, 차등의 원칙: 최소 수혜자에게 최대 이익 가져다야 불평등 허용"}]}
+]}
+],
+snotes:[
+{q:"[함정] 공자의 대동 사회는 만민 평등 사회?",a:"(X) 신분·역할의 도덕적 차등(정명)을 부정하지 않음. 지도자 선출, 가족 관계의 구별도 유지됨."},
+{q:"[함정] 플라톤의 이상 국가는 모든 시민의 사유 재산 공유?",a:"(X) 수호자 계층(통치자+방위자)만 무소유·공유 강제. 생산자 계층은 사유 재산 허용! 최다 오답 함정."},
+{q:"[모어 vs 마르크스] 국가 존재 여부",a:"모어의 유토피아: 법률·대표자·제도 있는 국가 체제 / 마르크스의 공산 사회: 계급 소멸과 함께 국가도 최종 소멸 → 결정적 차이!"}
+]},
+{id:13,chap:"Ⅳ. 사회사상",tit:"국가와 시민",
+desc:"국가의 기원(5가지 시선), 자유주의(불간섭) vs 공화주의(비지배)를 학습합니다.",
+parts:[
+{tit:"01 국가의 기원과 본질",badge:"자연적 vs 인위적",
+items:[
+{tit:"동·서양 5가지 국가관 비교",sub:"유교·아리스토텔레스·사회계약론·마르크스",
+blanks:[
+{b:"유교: 국가 = 가족 질서의 확장. 민본주의(民本主義) → ",w:"백성이 근본",a:""},
+{b:"아리스토텔레스: 국가 = 인간의 정치적 본성에 의한 자연적 산물"},
+{b:"홉스: 자연 상태 = '만인의 만인에 대한 투쟁'. 절대 권력자에게 권리를 ",w:"전부 양도",a:""},
+{b:"로크: 비교적 평화적 자연 상태. 입법부에 권리를 ",w:"일부 양도(신탁)",a:". 통치자 신탁 위반 시 시민의 ",w:"저항권",a:" 인정"},
+{b:"루소: 사유 재산 발생 → 불평등. 공공 이익을 지향하는 '",w:"일반 의지(General Will)",a:"' 아래 계약. 주권은 ",w:"양도 불가",a:""},
+{b:"마르크스: 국가 = 지배 계급의 착취 도구. 공산 사회에서 ",w:"국가 소멸",a:""}]}
+]},
+{tit:"02 자유주의 vs 공화주의",badge:"불간섭 vs 비지배",
+items:[
+{tit:"두 자유 개념의 핵심 차이",sub:"진정한 자유란 무엇인가?",
+kterms:[
+{t:"자유주의(벌린) — 불간섭",d:"다른 사람·국가의 간섭이 없는 상태 = 자유. 밀: 타인에게 해를 끼치지 않는 한 국가는 간섭 불가"},
+{t:"공화주의(페팃) — 비지배",d:"간섭 부재가 아닌 타인의 자의적 권력에 종속되지 않는 상태. 착한 주인 밑의 노예도 자유 아님!"},
+{t:"공화주의의 애국심",d:"맹목적 민족주의 아닌, 자신의 자유를 지켜주는 법과 공화국에 대한 대승적·자발적 사랑(시민적 덕성)"}]}
+]}
+],
+snotes:[
+{q:"[홉스 vs 로크 vs 루소] 권리 양도 방식",a:"홉스: 절대 권력자에게 '전부 양도' / 로크: 입법부에 '일부 양도(신탁)' + 저항권 인정 / 루소: 주권은 '양도 불가', 항상 인민 전체(일반 의지)에 머물 것"},
+{q:"[공화주의 함정] 모든 간섭을 반대?",a:"(X) 공화주의는 자의적인 '지배'를 반대. 시민 보호·공동선을 위한 합법적·정당한 법적 '간섭'은 자유 보장의 보루로 긍정!"},
+{q:"[마르크스 킬러] 공산 사회에도 국가가 존재하는가?",a:"(X) 국가는 지배 계급의 억압 도구. 공산 사회에서 계급 소멸 → 국가도 완전 소멸. '국가가 재화 분배에 개입' 선지 = 무조건 오답!"}
+]},
+{id:14,chap:"Ⅳ. 사회사상",tit:"민주주의와 자본주의",
+desc:"슘페터 vs 하버마스(민주주의), 스미스·케인스·하이에크(자본주의), 마르크스 vs 민주 사회주의를 학습합니다.",
+parts:[
+{tit:"01 민주주의: 슘페터 vs 하버마스",badge:"엘리트 vs 심의",
+items:[
+{tit:"두 민주주의 모델 비교",sub:"시민의 역할이 핵심",
+kterms:[
+{t:"슘페터 — 엘리트 민주주의",d:"민주주의 = 정치 엘리트들이 표를 얻기 위해 경쟁하는 제도. 시민 역할 = 정치가 선출/거부(수동적)"},
+{t:"하버마스 — 심의 민주주의",d:"시민 간의 합리적 의사소통(담론)을 통한 '공적 심의'가 핵심. 시민들이 선호를 수정하여 합리적 합의 도달 가능"}]}
+]},
+{tit:"02 자본주의의 전개",badge:"스미스·케인스·하이에크",
+items:[
+{tit:"3대 자본주의 사상가 비교",sub:"시장 개입 정도의 차이",
+blanks:[
+{b:"스미스: 개인 이기심 + '",w:"보이지 않는 손",a:"' = 사회 전체의 부 증진. 국가는 야경 국가 역할만"},
+{b:"케인스: 1929년 대공황 후 시장 실패 지적. 국가가 '",w:"유효 수요",a:"'를 인위적으로 창출해야 한다"},
+{b:"하이에크: 복지병·스태그플레이션 → 국가 개입은 '",w:"노예의 길",a:"'. 시장의 '자생적 질서' 신뢰"},
+{b:"[핵심 함정] 셋 모두 ",w:"자본주의 사상가",a:"! 사유 재산권·시장 가격·이윤 추구 정당성 공통 긍정"}]}
+]},
+{tit:"03 마르크스주의 vs 민주 사회주의",badge:"혁명 vs 점진 개혁",
+items:[
+{tit:"결정적 차이 비교",sub:"생산 수단 소유 방식이 핵심",
+kterms:[
+{t:"마르크스 — 폭력 혁명",d:"계급 투쟁, 폭력 혁명, 생산 수단 전면 공유화(사적 소유 철폐), 국가 소멸. '능력에 따라 일하고 필요에 따라 분배'"},
+{t:"민주 사회주의 — 점진 개혁",d:"폭력 혁명 반대, 의회 선거·복수 정당제(민주적·평화적 수단). 핵심 산업 국유화 but 농업·소매·중소기업 사적 소유 부분 허용. 국가 소멸 주장 안 함!"}]}
+]}
+],
+snotes:[
+{q:"[스미스·케인스·하이에크 공통점]",a:"셋 모두 자본주의 사상가! 사유 재산권 보장, 시장 가격 원리 존중, 이윤 추구 정당성 긍정. 케인스가 국가 개입 주장했다고 '사회주의 계획 경제 옹호'가 절대 아님!"},
+{q:"[슘페터 vs 하버마스] 정책 결정 주체",a:"슘페터: 선출된 정치 엘리트가 결정, 시민은 수동적 / 하버마스: 시민들의 공적 심의와 토론 과정이 핵심, 시민은 능동적 참여자"},
+{q:"[마르크스 vs 민주 사회주의] 생산 수단 소유",a:"마르크스: 모든 생산 수단의 전면 공유화(사적 소유 철폐) / 민주 사회주의: 중요 부문의 사적 소유 부분적 허용 → 결정적 차이!"}
+]},
+{id:15,chap:"Ⅳ. 사회사상",tit:"평화 사상과 세계 시민 윤리",
+desc:"동서양 평화 사상(유교·묵자·불교·도가·간디·칸트·갈퉁), 롤스 vs 싱어(해외 원조 윤리)를 학습합니다.",
+parts:[
+{tit:"01 동서양의 평화 사상",badge:"비폭력·영구평화·적극적 평화",
+items:[
+{tit:"동양의 평화 사상 5가지",sub:"도덕·겸애·자비·자연·비폭력",
+kterms:[
+{t:"유교 — 수기이안백성",d:"통치자의 도덕 수양 + 인의에 바탕한 덕치로 대동 사회 실현"},
+{t:"묵자 — 겸애(兼愛)·비공(非攻)",d:"타국 백성을 내 것처럼 동등하게 사랑. 침략 전쟁 반대(비공). 단, 방어 전쟁은 허용!"},
+{t:"불교 — 연기·자비",d:"연기 자각으로 자타불이(自他不二). 불살생과 자비 실천"},
+{t:"도가 — 소국과민",d:"인위적 문명이 탐욕을 자극. 무위의 다스림과 소국과민으로 진정한 평화"},
+{t:"간디 — 아힘사(비폭력)",d:"불살생(아힘사). 비폭력은 소극적 태도 아닌 동정심과 자제력 기반의 용기 있는 저항"}]},
+{tit:"칸트의 영구 평화론과 갈퉁의 적극적 평화",sub:"서양의 이성적 제도론",
+blanks:[
+{b:"칸트 영구 평화론: ①모든 국가 정치 체제는 '",w:"공화정",a:"'이어야 함 ②국제 연맹(국가들의 연방) ③보편적 환대권"},
+{b:"칸트: 단일한 세계 정부 수립 ",w:"강력히 반대",a:"! (거대한 독재 위험) — 수능 최빈출 오답"},
+{b:"갈퉁: 직접적 폭력 부재 → ",w:"소극적 평화",a:""},
+{b:"갈퉁: 구조적 폭력(빈곤·불평등)·문화적 폭력까지 제거 → ",w:"적극적 평화",a:""}]}
+]},
+{tit:"02 세계 시민주의와 해외 원조의 윤리",badge:"롤스 vs 싱어 (수능 최빈출)",
+items:[
+{tit:"해외 원조: 롤스 vs 싱어",sub:"원조의 목적과 대상이 완전히 다름",
+kterms:[
+{t:"롤스 — 제도 개선 목적",d:"원조 목적 = 억압적 제도의 '고통받는 사회'를 질서 정연한 사회로 편입 / 목표 달성 후 즉각 중단 / 차등의 원칙을 국제 사회에 적용하는 것 반대!"},
+{t:"싱어 — 고통 감소 목적",d:"공리주의 원리: 전 지구적 고통 감소·쾌락 증진 / 국적·거리 무관하게 이익 평등 고려 / 남을 돕는 것은 자선이 아닌 의무"}]}
+]}
+],
+snotes:[
+{q:"[칸트 킬러] 단일한 세계 정부 수립을 찬성했나?",a:"(X) 최다 빈출 오답! 칸트는 단일 세계 정부 강력 반대(거대한 독재 위험). 정답 = 개별 국가 주권 인정하는 '국가들의 연방(국제 연맹)'!"},
+{q:"[갈퉁 킬러] 문화적 폭력은 구조적 폭력의 결과물인가, 원인인가?",a:"폭력의 삼각형: 직접·구조·문화 폭력은 서로 물고 물리는 유기적 연관. 특히 문화적 폭력은 나머지 두 폭력을 '은폐·정당화'하여 재생산!"},
+{q:"[롤스 함정] 빈곤한 개인의 복지 증진을 위해 원조?",a:"(X) 롤스는 '고통받는 사회'의 억압적 제도·구조 개선에만 초점. '개인 복지 극대화'는 싱어(공리주의) 관점!"},
+{q:"[묵자 함정] 모든 전쟁에 반대하는가?",a:"(X) 침략 전쟁만 비판(비공). 자국을 지키는 방어 전쟁은 허용! 역사적으로 축성술·방어 무기 개발에 힘씀."}
+]}
+];
+const ALL_UNITS=[...UNITS,...UNITS2];
+/* ── Quiz Data (단원별 OX + 빈칸) ── */
+const QD={
+1:[{t:'ox',q:'맹자는 인간의 본성이 선함을 "물이 항상 아래로 흐르는 것"에 비유했다.',a:true,ex:'맹자 성선설의 핵심 비유. 물이 항상 아래로 흐르듯 인간의 본성은 선하다.'},
+{t:'ox',q:'순자는 인간이 후천적인 예(禮) 교화를 통해서도 성인(聖人)이 될 수 없다고 보았다.',a:false,ex:'순자도 화성기위(化性起僞)를 통해 누구나 성인이 될 수 있다고 보았다. 방법만 다를 뿐!'},
+{t:'ox',q:'고자는 인간의 본성에 선도 악도 없으며 환경에 따라 결정된다고 보았다.',a:true,ex:"고자의 성무선악설: '여울물처럼 동쪽을 터 주면 동쪽으로 흐른다'"},
+{t:'ox',q:"아리스토텔레스는 인간을 '이야기하는 존재'로 보며 공동체의 역사 속에서 정체성이 형성된다고 주장했다.",a:false,ex:"'이야기하는 존재(서사적 존재)'는 매킨타이어의 개념. 아리스토텔레스는 '사회적 존재' 강조!"},
+{t:'ox',q:'맹자는 배우지 않고도 아는 양지(良知)와 양능(良能)이 선천적이라고 보았다.',a:true,ex:'맹자 성선설: 양지·양능은 선천적 도덕 능력.'},
+{t:'ox',q:'사회사상은 윤리 사상과 독립적이며 상호 의존 관계에 있지 않다.',a:false,ex:'두 사상은 상호 의존적·보완적 관계. 공통 목적 = 인간다움과 행복 실현.'},
+{t:'ox',q:'맹자와 순자는 모두 예(禮)를 인간 내면의 본성(性)에서 우러나오는 것으로 보았다.',a:false,ex:'맹자: 예는 내면 사양지심(본성)의 발현 / 순자: 예는 성왕이 만든 인위적[僞] 외면 규범. 결정적 차이!'},
+{t:'blank',q:'사단(四端): 측은지심·___·사양지심·___',blanks:['수오지심','시비지심']},
+{t:'blank',q:"맹자: 잃어버린 본심을 되찾는 수양을 '___'이라 한다.",blanks:['구방심(求放心)']},
+{t:'blank',q:'순자: 악한 본성을 선하게 변화시키는 것을 ___라 하며, 성왕이 만든 ___를 배워 교화해야 한다.',blanks:['화성기위(化性起僞)','예(禮)']},
+],
+2:[{t:'ox',q:'공자는 사욕을 극복하고 예로 돌아가는 극기복례(克己復禮)를 통해 인(仁)을 실현할 수 있다고 보았다.',a:true,ex:'극기복례: 사욕 극복 + 예로 복귀 → 인(仁) 실현. 공자 윤리학의 핵심.'},
+{t:'ox',q:'맹자는 군주가 인의(仁義)를 해치면 교체할 수 있다는 역성혁명(易姓革命)을 정당화했다.',a:true,ex:"맹자의 민본 사상: '백성이 가장 귀하고 임금은 가볍다.'"},
+{t:'ox',q:'주희는 마음 밖에도 이치가 존재하므로 외부 사물의 이치를 탐구해야 한다고 보았다.',a:true,ex:'주희: 格物致知 — 개별 사물에 나아가 이치 탐구. 선지후행(先知後行) 주장. 왕수인과 결정적 차이!'},
+{t:'ox',q:'왕수인의 지행합일은 앎이 먼저 완성된 이후에 실천이 시작된다는 의미이다.',a:false,ex:'왕수인: 앎(知)은 행함(行)의 시작, 행함은 앎의 완성. 지와 행은 분리 불가. 선지후행(주희)과 정반대!'},
+{t:'ox',q:'순자는 하늘(天)을 인간의 도덕성과 밀접하게 연관된 도덕적 근원으로 보았다.',a:false,ex:'순자의 천인분이(天人分二): 하늘은 자연 현상, 도덕과 무관. 공자·맹자와 대조!'},
+{t:'ox',q:'맹자는 백성에게 항산(恒産)이 없어도 항심(恒心)은 유지될 수 있다고 보았다.',a:false,ex:"맹자: '항산 없으면 항심 없다' — 경제적 안정이 도덕적 생활의 전제조건!"},
+{t:'blank',q:"주희의 格物致知: 格=___(이르다), 物=___로 해석한다.",blanks:['至(지)','사물']},
+{t:'blank',q:"왕수인의 格物致知: 格=___(바로잡다), 物=___로 해석한다.",blanks:['正(정)','마음이 있는 일']},
+],
+3:[{t:'ox',q:'이황은 사단(四端)은 이(理)가 발하고 기(氣)가 따른 것이라고 보았다.',a:true,ex:'이발이기수지(理發而氣隨之) = 사단. 이황의 이기호발설.'},
+{t:'ox',q:'이이는 사단이 칠정을 포함한다고 보았다.',a:false,ex:'이이: 칠정이 사단을 포함(칠포사). 인간의 모든 감정은 칠정이고, 사단은 그 선한 부분!'},
+{t:'ox',q:'정약용은 인의예지(四德)가 선천적으로 타고난다는 성리학의 명제를 부정했다.',a:true,ex:'단시설: 사덕은 사단을 실천한 결과로 형성되는 후천적 덕.'},
+{t:'ox',q:'이황과 이이는 모두 이(理)와 기(氣)가 물리적으로 분리되어 독립적으로 존재한다고 보았다.',a:false,ex:'이황도 사물 안에서 이와 기는 항상 함께 존재한다. 물리적 분리는 두 사람 모두 부정!'},
+{t:'ox',q:'이이는 이(理)가 기(氣)를 떠나 독립적으로 발현할 수 있다고 보았다.',a:false,ex:'이이의 기발이승일도설: 발(發)하는 것은 오직 기(氣)뿐. 이(理)는 스스로 발할 수 없다!'},
+{t:'blank',q:'이이가 주장한 사단칠정론 학설명: ___설',blanks:['기발이승일도(氣發理乘一途)']},
+{t:'blank',q:"정약용 성기호설: 인간만이 지닌 도덕적 경향성 = '___의 기호'",blanks:['영지(靈知)']},
+],
+4:[{t:'ox',q:'석가모니의 연기설은 인간의 삶과 운명이 이미 결정되어 있다는 숙명론을 긍정한다.',a:false,ex:'연기법 자각 + 팔정도 실천으로 누구나 해탈 가능. 연기설 ≠ 숙명론!'},
+{t:'ox',q:'대승 불교는 이타적 실천을 강조하며 보살(菩薩)을 이상적 인간상으로 삼는다.',a:true,ex:'보살: 상구보리+하화중생. 대승의 정신!'},
+{t:'ox',q:'원효는 서로 다른 종파를 일심(一心)을 바탕으로 융합하는 화쟁(和諍) 사상을 주장했다.',a:true,ex:'원효의 일심사상: 진여문과 생멸문이 공존하나 분리되지 않음.'},
+{t:'ox',q:'용수(중관)와 세친(유식)은 모두 고정불변의 자성(自性)이 존재한다고 보았다.',a:false,ex:"둘 다 무자성(無自性) 동의! 차이: 용수는 현상 자체의 공(空)함 강조 / 세친은 '식(識)' 자체는 존재한다고 봄."},
+{t:'blank',q:'삼법인: 제행무상·제법무아·___',blanks:['일체개고(一切皆苦)']},
+{t:'blank',q:'사성제 순서: 고(苦)·집(集)·___·도(道)',blanks:['멸(滅)']},
+],
+5:[{t:'ox',q:'노자는 최고의 선은 물과 같다는 상선약수(上善若水)로 겸손과 부쟁(不爭)의 덕을 강조했다.',a:true,ex:'상선약수: 물은 만물에 이로우면서도 다투지 않고 낮은 곳으로 흐름.'},
+{t:'ox',q:'장자의 소요유(逍遙遊)는 모든 사회적 규범과 의무를 철저히 준수하는 경지이다.',a:false,ex:'소요유: 세속적 분별을 초월하여 무엇에도 얽매이지 않는 정신적 절대 자유! 규범 준수는 유교의 군자 개념.'},
+{t:'ox',q:'도가 사상에서 도(道)는 감각적 경험이나 이성적 추론으로 파악 가능하다.',a:false,ex:'도는 형체가 없어 오감으로 파악 불가. 도가는 분별적 지식 축적 반대, 절학(絶學)·무지(無知) 강조.'},
+{t:'blank',q:"장자의 수양법: 몸의 존재까지 잊는 ___와, 마음을 완전히 비우는 ___",blanks:['좌망(坐忘)','심재(心齋)']},
+],
+6:[{t:'ox',q:'동양 윤리 사상(유·불·도)은 개인의 가치를 경시하고 공동체를 위해 개인을 희생시키는 사상이다.',a:false,ex:'동양 사상 모두 깨달음과 수양의 주체는 개인 자신. 전체주의적 희생 요구 사상이 아님!'},
+{t:'ox',q:'한국의 건국 신화(단군 신화)는 내세의 구원보다 현세의 안녕을 지향한다.',a:true,ex:'무속 신앙과 건국 신화: 철저히 현세 지향적.'},
+{t:'ox',q:'홍익인간(弘益人間) 이념은 민족주의적이고 배타적인 이념이다.',a:false,ex:"홍익인간은 '널리 인간을 이롭게 한다'는 개방적·보편적 인본주의!"},
+{t:'blank',q:"유교·불교·도가의 이상적 인간상: 유교→___, 불교→___, 도가→___",blanks:['군자(君子)','보살(菩薩)','지인(至人)']},
+],
+7:[{t:'ox',q:'소크라테스는 선이 무엇인지 알면서도 의지가 나약하여 악을 행할 수 있다고 보았다.',a:false,ex:"소크라테스: '모든 악행은 무지에서 비롯된다(지행합일)' — 알면서 악을 행할 수 없다! 이를 수정한 것이 아리스토텔레스의 아크라시아."},
+{t:'ox',q:"플라톤의 이상 국가론에서 '절제'의 덕은 생산자 계층만이 갖추어야 할 덕이다.",a:false,ex:'절제는 통치자·방위자·생산자 세 계층 모두의 공통 덕!'},
+{t:'ox',q:'아리스토텔레스는 모든 행동과 감정에는 중용(中庸)이 존재한다고 보았다.',a:false,ex:'파렴치·질투·절도·살인 등 그 자체로 악한 것에는 중용이 성립하지 않는다!'},
+{t:'blank',q:'아리스토텔레스: 지성적 덕 → ___으로 형성 / 품성적 덕 → ___으로 형성',blanks:['이론적 학습·교육','반복과 습관화']},
+],
+8:[{t:'ox',q:'에피쿠로스는 쾌락을 최고선으로 보며 모든 욕구를 무제한으로 충족하는 삶을 권장했다.',a:false,ex:'에피쿠로스: 쾌락=아타락시아(평정심). 욕구를 절제하는 소박한 삶 권장. 무한 쾌락 추구 절대 아님!'},
+{t:'ox',q:'스토아학파는 이성(로고스)을 신, 자연과 동일시하는 범신론적 세계관을 가졌다.',a:true,ex:"스토아의 범신론: 신=자연=이성(로고스). 세계 시민주의의 근거."},
+{t:'ox',q:'아우구스티누스는 악(惡)이 신이 창조한 독립적 실체라고 보았다.',a:false,ex:"악은 '선의 결여(결핍)'. 신이 창조한 실체가 아니라 인간이 자유 의지를 남용한 결과!"},
+{t:'blank',q:'스토아학파가 정념(파토스)을 제거하여 추구하는 경지를 ___라 한다.',blanks:['아파테이아(Apatheia, 부동심)']},
+],
+9:[{t:'ox',q:"스피노자는 '자유 의지'가 인간의 도덕적 삶의 핵심이라고 강조했다.",a:false,ex:'스피노자: 자유 의지는 인간의 착각. 모든 것은 필연적 인과 질서로 결정!'},
+{t:'ox',q:'흄은 이성이 도덕 행위의 직접적 동기가 될 수 있다고 보았다.',a:false,ex:"흄: '이성은 감정의 노예' — 이성은 수단만 알려줄 뿐 행동의 직접 동기가 될 수 없다."},
+{t:'blank',q:"스피노자: 우주의 필연적 질서를 이성으로 완벽히 이해했을 때 얻는 최고의 행복을 '___'이라 한다.",blanks:['신에 대한 지적 사랑']},
+],
+10:[{t:'ox',q:'칸트는 동정심에서 우러나온 자선 행위가 도덕적 가치를 지닌다고 보았다.',a:false,ex:"칸트: 동정심(경향성)에 의한 행위는 도덕적 가치 없음. 오직 '의무로부터의 행위'만이 도덕적. 칸트 최빈출 함정!"},
+{t:'ox',q:'벤담은 쾌락의 양뿐만 아니라 질적 차이도 인정했다.',a:false,ex:'벤담: 쾌락의 질적 차이 없음(양만 다름). 질적 차이를 인정한 것은 밀!'},
+{t:'blank',q:"칸트 정언 명령 인간성의 정식: '모든 인간의 인격을 결코 단순히 ___으로만 대하지 말고 동시에 ___으로 대하라'",blanks:['수단','목적']},
+],
+11:[{t:'ox',q:'사르트르는 인간의 본질을 결정하는 신이 존재하지 않으므로 실존이 본질에 앞선다고 주장했다.',a:true,ex:"사르트르: 신 부정 → 인간은 먼저 던져진(실존) 후 스스로 본질을 만듦."},
+{t:'ox',q:'키르케고르는 윤리적 실존 단계에서 절망이 완전히 극복된다고 보았다.',a:false,ex:'키르케고르 3단계: 심미→윤리(또 다른 절망 발생)→종교적 실존(신 앞 단독자 결단)으로 최종 극복!'},
+{t:'ox',q:'듀이는 고정불변하는 절대적 최고선(最高善)이 도덕의 근거라고 보았다.',a:false,ex:"듀이: 절대적 최고선 부정. '성장 자체가 유일한 도덕적 목적.'"},
+{t:'blank',q:"야스퍼스가 피할 수 없는 극단적 상황(죽음·고통·죄책감)을 일컫는 개념은 ___이다.",blanks:['한계 상황']},
+],
+12:[{t:'ox',q:'공자의 대동 사회는 지배층과 피지배층의 구분이 없는 완전한 만민 평등 사회이다.',a:false,ex:'공자: 도덕·능력에 따른 지도자 선출과 역할 분담(정명 사상)을 인정!'},
+{t:'ox',q:'마르크스의 공산 사회에서는 국가가 재화의 공정한 분배를 위해 적극적으로 개입한다.',a:false,ex:'마르크스: 공산 사회에서 계급 소멸 → 국가도 소멸. 국가 개입 자체가 불가능!'},
+{t:'blank',q:"마르크스의 공산 사회 분배 원칙: '능력에 따라 ___, 필요에 따라 ___'",blanks:['일하고','분배받는다']},
+],
+13:[{t:'ox',q:'로크는 정부가 시민의 권리를 침해할 경우 시민이 저항권을 갖는다고 보았다.',a:true,ex:'로크: 정부에 권리를 일부 신탁 → 신탁 위반 시 저항권(혁명권) 발생. 홉스는 저항권 불인정!'},
+{t:'ox',q:'공화주의는 모든 형태의 국가 간섭을 반대한다.',a:false,ex:'공화주의는 자의적인 지배를 반대. 시민 보호·공동선을 위한 합법적·정당한 법적 간섭은 자유 보장의 보루로 긍정!'},
+{t:'blank',q:'홉스: 권리 전부 양도 / 로크: ___ / 루소: 양도 불가',blanks:['일부 양도(신탁)']},
+],
+14:[{t:'ox',q:'슘페터는 시민이 정책 결정 과정에 직접 참여하여 공적 심의를 해야 한다고 주장했다.',a:false,ex:'슘페터(엘리트 민주주의): 시민 역할=정치가 선출/거부(수동적). 공적 심의 강조는 하버마스!'},
+{t:'ox',q:'스미스·케인스·하이에크는 모두 자본주의를 비판하고 사회주의 계획 경제를 지지했다.',a:false,ex:'셋 모두 자본주의 사상가! 개입 정도 차이만 있을 뿐 사유 재산권·시장 가격·이윤 추구 모두 공통 긍정.'},
+{t:'blank',q:"하이에크: 정부의 인위적 계획 경제는 개인 자유를 억압하여 결국 ___로 이끈다고 경고했다.",blanks:["'노예의 길'"]},
+],
+15:[{t:'ox',q:'칸트는 영원한 평화를 위해 개별 국가 주권이 소멸되는 단일한 세계 정부 수립을 주장했다.',a:false,ex:"칸트: 단일 세계 정부 수립 강력 반대(거대한 독재 위험). 정답='국가들의 연방(국제 연맹)'. 수능 최빈출 오답!"},
+{t:'ox',q:"갈퉁은 테러·전쟁 등 직접적 폭력이 없는 상태를 '적극적 평화'라고 규정했다.",a:false,ex:"갈퉁: 직접적 폭력 부재=소극적 평화. 적극적 평화=직접적+구조적+문화적 폭력까지 모두 제거된 상태!"},
+{t:'ox',q:'롤스는 절대 빈곤에 처한 개인의 복지 증진을 위해 해외 원조를 해야 한다고 주장했다.',a:false,ex:"롤스: 원조 목적='고통받는 사회'의 억압적 제도·구조 개선. '개인 복지 극대화'는 싱어(공리주의) 관점!"},
+{t:'ox',q:'싱어는 국적·거리와 무관하게 고통받는 모든 인간의 이익을 동등하게 고려해야 한다고 보았다.',a:true,ex:'싱어: 이익 평등 고려 원칙. 원조=의무.'},
+{t:'blank',q:'갈퉁의 폭력 삼각형: 직접적 폭력·___·___',blanks:['구조적 폭력','문화적 폭력']},
+{t:'blank',q:"칸트의 영구 평화론 확정 조항: 모든 국가의 정치 체제는 ___이어야 한다.",blanks:['공화정']},
+]};
+
+/* ═══════════════════════════
+   STATE & CORE LOGIC
+   ═══════════════════════════ */
+let CU=1,CM='tree',QS={};
+
+function tryLogin(){
+  const pw=document.getElementById('pw-input').value.trim();
+  if(PW.includes(pw)){
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('app').style.display='block';
+    initApp();
+  }else{
+    document.getElementById('login-err').textContent='비밀번호가 올바르지 않습니다.';
+    document.getElementById('pw-input').value='';
+  }
+}
+document.getElementById('pw-input').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin();});
+
+function initApp(){buildSB();loadUnit(1);}
+
+function buildSB(){
+  const sb=document.getElementById('sidebar');
+  sb.innerHTML='<div class="sb-title">📚 단원 목록</div>';
+  ALL_UNITS.forEach(u=>{
+    const d=document.createElement('div');
+    d.className='unit-item'+(u.id===CU?' active':'');
+    d.id='un'+u.id;
+    d.onclick=()=>loadUnit(u.id);
+    d.innerHTML=`<div class="unit-num">${u.id}</div><div style="flex:1"><div class="unit-name">${u.tit}</div><div class="upbar"><div class="upbar-fill" id="upf${u.id}" style="width:0%"></div></div></div>`;
+    sb.appendChild(d);
+  });
+}
+
+function loadUnit(id){
+  CU=id;CM='tree';QS={};
+  document.querySelectorAll('.unit-item').forEach(e=>e.classList.remove('active'));
+  const n=document.getElementById('un'+id);
+  if(n){n.classList.add('active');n.scrollIntoView({block:'nearest'});}
+  render();
+}
+
+function render(){
+  const u=ALL_UNITS.find(x=>x.id===CU);
+  const c=document.getElementById('content');
+  c.innerHTML='';
+  c.className='content fi';
+
+  // 헤더
+  const h=ce('div','unit-hdr');
+  h.innerHTML=`<div class="unit-chap">${u.chap}</div><div class="unit-tit">단원 ${u.id}. ${u.tit}</div><div class="unit-desc">${u.desc}</div>`;
+  c.appendChild(h);
+
+  // 모드 탭
+  const tabs=ce('div','mode-tabs');
+  [['🌳','tree','트리 학습'],['✏️','blank','빈칸 채우기'],['🎯','quiz','OX 퀴즈'],['🔑','secret','시크릿 노트']].forEach(([ic,m,lbl])=>{
+    const btn=ce('button',`mtab${CM===m?' active':''}`);
+    btn.innerHTML=`<span>${ic}</span> ${lbl}`;
+    btn.onclick=e=>{CM=m;if(m==='quiz')QS={};render();};
+    tabs.appendChild(btn);
+  });
+  c.appendChild(tabs);
+
+  const mc=ce('div','');mc.id='mc';c.appendChild(mc);
+  if(CM==='tree')renderTree(mc,u);
+  else if(CM==='blank')renderBlank(mc,u);
+  else if(CM==='quiz')renderQuiz(mc);
+  else renderSecret(mc,u);
+}
+
+function ce(tag,cls){const e=document.createElement(tag);if(cls)e.className=cls;return e;}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ── TREE MODE (Image 2 방식) ── */
+function renderTree(c,u){
+  u.parts.forEach((part,pi)=>{
+    const sec=ce('div','tree-section');
+    // Lv1 토글
+    const l1=ce('div','tree-l1');
+    l1.innerHTML=`<span class="tree-l1-arrow">▶</span><span class="tree-l1-title">${part.tit}</span><span class="tree-l1-badge">${part.badge}</span>`;
+    l1.onclick=()=>{l1.classList.toggle('open');body.classList.toggle('open');};
+    const body=ce('div','tree-l1-body');
+
+    part.items.forEach((item,ii)=>{
+      // Lv2 토글
+      const l2row=ce('div','tree-l2');
+      l2row.innerHTML=`<span class="tree-l2-arrow">▶</span><span class="tree-l2-title">${item.tit}</span>`;
+      if(item.sub){const s=ce('div','tree-l2-sub');s.textContent=item.sub;l2row.appendChild(s);}
+      const l2body=ce('div','tree-l2-body');
+      l2row.onclick=e=>{
+        if(e.target===l2row||e.target.classList.contains('tree-l2-title')||e.target.classList.contains('tree-l2-arrow')||e.target.classList.contains('tree-l2-sub')){
+          l2row.classList.toggle('open');l2body.classList.toggle('open');
+        }
+      };
+
+      // Lv3: keyTerms
+      if(item.kterms){
+        item.kterms.forEach(kt=>{
+          const l3=ce('div','tree-l3');
+          l3.innerHTML=`<div class="tree-l3-hdr"><span class="tree-l3-dot">✦</span><span class="tree-l3-title">${esc(kt.t)}</span></div>`;
+          const box=ce('div','tree-box');
+          box.textContent=kt.d;
+          l3.appendChild(box);
+          l2body.appendChild(l3);
+        });
+      }
+
+      // Lv3: blanks
+      if(item.blanks){
+        item.blanks.forEach(b=>{
+          const l3=ce('div','tree-l3');
+          const hdr=ce('div','tree-l3-hdr');
+          hdr.innerHTML='<span class="tree-l3-dot">✦</span>';
+          const box=ce('div','tree-box');
+          const front=document.createTextNode(b.b);
+          const bw=ce('span','bword');
+          bw.textContent=b.w;
+          bw.onclick=()=>bw.classList.toggle('on');
+          const back=document.createTextNode(b.a||'');
+          box.appendChild(front);box.appendChild(bw);box.appendChild(back);
+          l3.appendChild(hdr);l3.appendChild(box);
+          l2body.appendChild(l3);
+        });
+      }
+
+      // Lv3: conceptBox
+      if(item.cbox){
+        const l3=ce('div','tree-l3');
+        const cbox=ce('div','cbox');
+        cbox.innerHTML=`<div class="cbox-lbl">💡 ${esc(item.cbox.lbl)}</div>${esc(item.cbox.txt)}`;
+        l3.appendChild(cbox);
+        l2body.appendChild(l3);
+      }
+
+      body.appendChild(l2row);
+      body.appendChild(l2body);
+    });
+
+    sec.appendChild(l1);
+    sec.appendChild(body);
+    c.appendChild(sec);
+  });
+}
+
+/* ── BLANK MODE ── */
+function renderBlank(c,u){
+  const card=ce('div','qcard');
+  let h='<div style="font-weight:700;color:#fff;margin-bottom:16px;font-size:.95rem;">📝 빈칸을 클릭하여 정답을 확인하세요</div>';
+  u.parts.forEach(part=>{
+    h+=`<div style="color:var(--gold);font-weight:700;margin:14px 0 6px;font-size:.83rem;">▸ ${esc(part.tit)}</div>`;
+    part.items.forEach(item=>{
+      h+=`<div style="font-size:.76rem;color:var(--text2);margin-bottom:4px">${esc(item.tit)}</div>`;
+      if(item.blanks)item.blanks.forEach(b=>{
+        h+=`<div class="bline">${esc(b.b)}<span class="bword" onclick="this.classList.toggle('on')">${esc(b.w)}</span>${esc(b.a||'')}</div>`;
+      });
+      if(item.kterms)item.kterms.forEach(kt=>{
+        h+=`<div class="bline"><strong style="color:var(--cyan2)">${esc(kt.t)}</strong> → <span class="bword" onclick="this.classList.toggle('on')">${esc(kt.d)}</span></div>`;
+      });
+    });
+  });
+  card.innerHTML=h;c.appendChild(card);
+  const btn=ce('button','qbtn');btn.textContent='🔓 모든 빈칸 열기';
+  btn.style.marginTop='12px';
+  btn.onclick=()=>document.querySelectorAll('#mc .bword').forEach(e=>e.classList.add('on'));
+  c.appendChild(btn);
+}
+
+/* ── QUIZ MODE ── */
+function renderQuiz(c){
+  const qs=QD[CU]||[];const tot=qs.length;
+  const ans=Object.keys(QS).length;
+  const ok=Object.values(QS).filter(v=>v===true).length;
+  const nav=ce('div','qnav');nav.id='qnav';
+  nav.innerHTML=`<div class="qnav-info">총 <strong>${tot}</strong>문항 중 <strong>${ans}</strong>개 답변</div><div class="qnav-info">정답률: <strong>${ans?Math.round(ok/ans*100):0}%</strong></div>`;
+  c.appendChild(nav);
+  const pb=ce('div','qpbar-wrap');pb.innerHTML=`<div class="qpbar" id="qpb" style="width:${tot?ans/tot*100:0}%"></div>`;
+  c.appendChild(pb);
+  qs.forEach((q,qi)=>c.appendChild(mkQ(q,qi)));
+}
+
+function mkQ(q,qi){
+  const card=ce('div','qcard');card.id='qc'+qi;
+  const t=q.t==='ox'?'OX 퀴즈':'빈칸 채우기';
+  const bc=q.t==='ox'?'badge-ox':'badge-bk';
+  card.innerHTML=`<div class="qmeta"><span class="qbadge ${bc}">${t}</span><span class="qnum">Q${qi+1}</span></div>`;
+  if(q.t==='ox'){
+    const qd=ce('div','qtext');qd.textContent=q.q;card.appendChild(qd);
+    const btns=ce('div','ox-btns');
+    ['⭕','❌'].forEach((lb,i)=>{
+      const v=i===0;
+      const btn=ce('button','ox-btn');btn.textContent=lb;
+      if(QS[qi]!==undefined){
+        if(v===q.a)btn.classList.add('ca');
+        if(QS[qi]===v&&v!==q.a)btn.classList.add('wa');
+      }
+      btn.onclick=()=>doOX(qi,v,btns,q);
+      btns.appendChild(btn);
+    });
+    card.appendChild(btns);
+    const fb=ce('div','qfb');fb.id='fb'+qi;
+    if(QS[qi]!==undefined&&q.ex){
+      fb.className='qfb show '+(QS[qi]===true?'ok':'no');
+      fb.textContent=(QS[qi]===true?'✅ ':'❌ ')+q.ex;
+    }
+    card.appendChild(fb);
+  }else{
+    const qd=ce('div','qtext');qd.textContent=q.q;card.appendChild(qd);
+    const ia=ce('div','');ia.style.margin='10px 0';
+    q.blanks.forEach((b,bi)=>{
+      const w=ce('div','');w.style.marginBottom='8px';
+      w.innerHTML=`<span style="font-size:.76rem;color:var(--text2)">빈칸${bi+1}:</span> `;
+      const inp=ce('input','binp');inp.id=`bi${qi}_${bi}`;inp.placeholder='입력';
+      inp.style.width=Math.max(90,b.length*16)+'px';
+      if(QS['b'+qi]!==undefined){
+        inp.value=QS['bv']?.[qi]?.[bi]||'';
+        inp.className='binp '+(nm(inp.value)===nm(b)?'ok':'no');inp.disabled=true;
+      }
+      w.appendChild(inp);ia.appendChild(w);
+    });
+    card.appendChild(ia);
+    if(QS['b'+qi]===undefined){
+      const btn=ce('button','qbtn');btn.textContent='제출';
+      btn.onclick=()=>doBlank(qi,q,btn,card);card.appendChild(btn);
+    }else{
+      const fb=ce('div','qfb show '+(QS['b'+qi]===true?'ok':'no'));
+      fb.innerHTML=`<strong>정답: ${q.blanks.join(' / ')}</strong>`;card.appendChild(fb);
+    }
+  }
+  return card;
+}
+
+function nm(s){return(s||'').replace(/\s/g,'').replace(/[()（）\[\]]/g,'').toLowerCase();}
+
+function doOX(qi,v,btns,q){
+  if(QS[qi]!==undefined)return;
+  const ok=v===q.a;QS[qi]=ok;
+  btns.querySelectorAll('.ox-btn').forEach((b,i)=>{
+    const bv=i===0;
+    if(bv===q.a)b.classList.add('ca');
+    if(v===bv&&!ok)b.classList.add('wa');
+  });
+  const fb=document.getElementById('fb'+qi);
+  if(fb){fb.className='qfb show '+(ok?'ok':'no');fb.textContent=(ok?'✅ ':'❌ ')+(q.ex||'');}
+  updQ();
+}
+
+function doBlank(qi,q,btn,card){
+  if(!QS.bv)QS.bv={};
+  QS.bv[qi]=q.blanks.map((_,bi)=>document.getElementById(`bi${qi}_${bi}`)?.value||'');
+  const allok=q.blanks.every((b,bi)=>nm(QS.bv[qi][bi])===nm(b));
+  QS['b'+qi]=allok;
+  q.blanks.forEach((b,bi)=>{
+    const inp=document.getElementById(`bi${qi}_${bi}`);
+    if(inp){inp.disabled=true;inp.className='binp '+(nm(inp.value)===nm(b)?'ok':'no');}
+  });
+  btn.style.display='none';
+  const fb=ce('div','qfb show '+(allok?'ok':'no'));
+  fb.innerHTML=`<strong>정답: ${q.blanks.join(' / ')}</strong>`;
+  card.appendChild(fb);updQ();
+}
+
+function updQ(){
+  const qs=QD[CU]||[];const tot=qs.length;
+  const ox=Object.keys(QS).filter(k=>!k.startsWith('b')&&k!=='bv').length;
+  const bk=Object.keys(QS).filter(k=>k.startsWith('b')).length;
+  const ans=ox+bk;
+  const ok=Object.entries(QS).filter(([k,v])=>k!=='bv'&&v===true).length;
+  const pb=document.getElementById('qpb');if(pb)pb.style.width=(tot?ans/tot*100:0)+'%';
+  const ni=document.querySelectorAll('#qnav .qnav-info');
+  if(ni[0])ni[0].innerHTML=`총 <strong>${tot}</strong>문항 중 <strong>${ans}</strong>개 답변`;
+  if(ni[1])ni[1].innerHTML=`정답률: <strong>${ans?Math.round(ok/ans*100):0}%</strong>`;
+  const upf=document.getElementById('upf'+CU);
+  if(upf)upf.style.width=(tot?ans/tot*100:0)+'%';
+}
+
+/* ── SECRET NOTE ── */
+function renderSecret(c,u){
+  const box=ce('div','snote');
+  let h='<div class="snote-hdr"><span class="snote-ic">🔑</span><span class="snote-tit">수능 기출 시크릿 노트</span></div>';
+  u.snotes.forEach((sn,i)=>{
+    h+=`<div><div class="si-q" onclick="toggleSN(this)"><span class="si-arr">▶</span><span>${esc(sn.q)}</span></div><div class="si-a">${esc(sn.a)}</div></div>`;
+  });
+  box.innerHTML=h;c.appendChild(box);
+}
+function toggleSN(el){
+  const a=el.nextElementSibling;a.classList.toggle('open');
+  el.querySelector('.si-arr').textContent=a.classList.contains('open')?'▼':'▶';
+}
+</script>
+</body>
+</html>
